@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did AI just break the internet's locks? · Daily Dividend</title>
+<meta name="description" content="Every major hack and outage from 29 Oct to 28 Nov 2026, in 11 swipes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#040817;--bg1:#0B1640;--bg2:#1A2C6E;
+  --b1:#2A48B8;--b2:#FF8A4C;--b3:#02040D;
+  --hl:#FFC9A3;--ink:#0B1640;--ink2:#4A5680;--deep:#1D3594;--tred:#E8424A;
+  --cream:#FFFFFF;--muted:rgba(255,255,255,.92);--faint:rgba(255,255,255,.78);--line:rgba(255,255,255,.5);
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",-apple-system,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg0);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+body{text-shadow:0 1px 2px rgba(2,6,30,.25)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,var(--bg2) 0%,var(--bg1) 45%,var(--bg0) 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.blob.a{width:70vmax;height:70vmax;left:-25vmax;top:-22vmax;background:var(--b1);animation:d1 22s ease-in-out infinite alternate}
+.blob.b{width:55vmax;height:55vmax;right:-22vmax;top:25vh;background:var(--b2);opacity:.16;animation:d2 26s ease-in-out infinite alternate}
+.blob.c{width:60vmax;height:60vmax;left:-10vmax;bottom:-35vmax;background:var(--b3);opacity:.5;animation:d3 30s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(12vmax,10vmax) scale(1.12)}}
+@keyframes d2{to{transform:translate(-14vmax,-8vmax) scale(.9)}}
+@keyframes d3{to{transform:translate(10vmax,-12vmax) scale(1.08)}}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 64% 38%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 62%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 70%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 46% 86%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 80%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 44%,#fff 50%,transparent 51%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.deck{position:fixed;inset:0;z-index:2;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{height:100svh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center;position:relative}
+.inner{width:100%;max-width:440px;height:100%;padding:76px 18px 58px;display:flex;flex-direction:column;gap:14px;overflow:hidden;scrollbar-width:none}
+.inner::-webkit-scrollbar{display:none}
+.inner.scroll{overflow-y:auto}
+.inner::before{content:"";order:0;flex:1 1 0;min-height:0}
+.copy{display:contents}
+.eyebrow{order:1}
+h1,h2{order:2}
+.v{order:3;display:flex;flex-direction:column;gap:10px}
+.body{order:4}
+.fillgap{order:5;flex:1 1 0;min-height:6px}
+.sub{order:2;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:-4px}
+.foot{order:6}.end{order:7}.disc{order:8}
+
+/* chrome */
+.chrome{position:fixed;z-index:5;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;padding:10px 16px 14px;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,23,.78),rgba(4,8,23,.3) 70%,transparent)}
+.bars{display:flex;gap:4px}
+.bars i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.bars i.done::after{transform:scaleX(1)}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.dd{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.dd b{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#fff;color:var(--deep);font-family:var(--serif);font-size:12px;text-shadow:none}
+.cnt{pointer-events:auto;display:flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid var(--line);font-size:11.5px;font-variant-numeric:tabular-nums}
+.cnt span{padding:5px 4px 5px 10px}
+.cnt button{padding:3px 10px 5px 6px;font-size:16px;line-height:1;letter-spacing:1px}
+.navbtn{display:none}
+.nudge{position:fixed;z-index:4;left:50%;bottom:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);pointer-events:none;transition:opacity .4s}
+.nudge svg{animation:bob 1.6s ease-in-out infinite}
+.nudge.hide{opacity:0}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* type */
+.eyebrow{font-size:12.5px;font-weight:600;color:#fff;opacity:.92;display:flex;gap:8px;align-items:center}
+.eyebrow::before{content:"";width:16px;height:1px;background:currentColor;opacity:.7}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(2,6,30,.3)}
+h1{font-size:clamp(34px,10vw,44px)}
+h2{font-size:clamp(27px,7.8vw,35px)}
+h1 em,h2 em{font-style:normal;color:var(--hl)}
+.body{font-size:15px;line-height:1.5;color:var(--muted)}
+.body b{color:#fff;font-weight:600}
+.lbl{font-size:11px;font-weight:600;color:var(--faint)}
+.fine{font-size:10.5px;line-height:1.4;color:var(--faint);text-align:center}
+.glass{position:relative;border-radius:22px;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 60%);border:1px solid rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 22px 50px -22px rgba(2,6,30,.7);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 10% 0%,rgba(255,255,255,.2),transparent 50%)}
+.white{background:rgba(255,255,255,.95)!important;color:var(--ink);text-shadow:none}
+.viz{padding:16px}
+.foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.concept{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);transition:transform .2s}
+.concept:active{transform:scale(.96)}
+.concept i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:glow 2.4s ease-in-out infinite}
+.concept .q{font-size:11px;opacity:.75}
+@keyframes glow{50%{box-shadow:0 0 2px #fff}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.on .rv{opacity:1;transform:none}
+.on .v.rv{transition-delay:.12s}.on .body.rv{transition-delay:.24s}.on .foot.rv{transition-delay:.34s}
+.st{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.on .st{opacity:1;transform:none}
+
+/* hook tiles */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co{padding:15px 14px 14px;display:flex;flex-direction:column;gap:5px}
+.co .lbl{display:flex;align-items:center;gap:6px}
+.co .lbl i{width:9px;height:9px;border-radius:50%;display:block}
+.co b{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1}
+.co span.s{font-size:12px;line-height:1.35;color:var(--muted)}
+
+/* horizontal bars */
+.bar{height:30px;border-radius:10px;background:rgba(255,255,255,.14);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.3)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;background:rgba(255,255,255,.55);transition:width 1.2s var(--ease) .2s}
+.on .bar i{width:var(--w)}
+.bar.me i{background:linear-gradient(90deg,#fff,var(--hl));box-shadow:0 0 22px rgba(255,201,163,.5)}
+.bar em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);text-shadow:none;z-index:1}
+.bar.lo em{left:auto;right:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.br2{display:flex;flex-direction:column;gap:11px}
+.br2 span{display:block;font-size:13px;margin-bottom:5px}
+.br2 span small{font-size:10.5px;color:var(--faint);margin-left:6px}
+.br2.tight{gap:8px}.br2.tight .bar{height:26px}.br2.tight .bar em{font-size:15px}
+
+/* split bar */
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.4)}
+.split i{font-style:normal;display:flex;align-items:center;padding:0 10px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.split i:first-child{background:linear-gradient(90deg,#fff,#E6ECFF);color:var(--deep);text-shadow:none;width:0;transition:width 1.2s var(--ease) .25s}
+.on .split i:first-child{width:var(--w)}
+.split i:last-child{flex:1;background:rgba(232,66,74,.55);justify-content:flex-end;color:#fff}
+
+/* table */
+.gt{padding:10px 12px 8px}
+.gh,.gr{display:grid;grid-template-columns:var(--c);gap:8px;align-items:center}
+.gh{font-size:10.5px;font-weight:600;color:var(--faint);padding:2px 4px 7px}
+.gr{padding:9px 4px;border-top:1px solid rgba(255,255,255,.26)}
+.gr b{display:block;font-size:13px;font-weight:700;line-height:1.15}
+.gr small{display:block;font-size:10.5px;line-height:1.3;color:var(--muted);margin-top:2px}
+.gr .r{text-align:right}
+.gr .wy{font-size:11.5px;font-weight:600;line-height:1.25;text-align:right}
+.gr .dt{font-size:11px;font-weight:700;color:var(--hl);line-height:1.2}
+.gr.hl{background:rgba(255,255,255,.95);color:var(--ink);text-shadow:none;border-radius:13px;border-top-color:transparent;margin:3px -4px 0;padding:10px 8px}
+.gr.hl small{color:var(--ink2)}
+.gr.hl .dt{color:var(--deep)}
+.gr.hl + .gr{border-top-color:transparent}
+.cps{display:flex;flex-wrap:wrap;gap:5px}
+.cp{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42);white-space:nowrap}
+.cp.lead{background:#fff;color:var(--ink);border-color:#fff;text-shadow:none}
+.hubw{padding:14px 14px 13px;display:flex;flex-direction:column;gap:9px}
+.hubw .row{display:flex;align-items:center;gap:8px}
+.hubw .row .core{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1}
+.how{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr;align-items:start;gap:2px;text-align:center;padding:2px 0 4px}
+.how div b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1}
+.how div span{display:block;font-size:10.5px;line-height:1.3;color:var(--muted);margin-top:5px}
+.how i{font-style:normal;color:var(--hl);font-size:14px;padding-top:4px}
+.hubw .cap{font-size:11.5px;line-height:1.35;color:var(--muted)}
+
+/* stats */
+.n3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.n3 .glass{padding:13px 8px;text-align:center}
+.n3 b{display:block;font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.05;white-space:nowrap}
+.n3 span{display:block;font-size:11px;line-height:1.3;margin-top:5px;color:var(--muted)}
+
+/* timeline list */
+.tline{position:relative;padding:16px 16px 2px 18px}
+.tline::before{content:"";position:absolute;left:29px;top:48px;bottom:30px;width:2px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.25));transform-origin:top;transform:scaleY(0);transition:transform 1.4s var(--ease) .2s}
+.on .tline::before{transform:scaleY(1)}
+.tline .lbl{margin-bottom:12px}
+.tlr{position:relative;padding:0 0 13px 32px}
+.tlr i{position:absolute;left:4px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px rgba(255,255,255,.6)}
+.tlr i.hot{background:var(--hl);box-shadow:0 0 0 4px rgba(255,201,163,.3),0 0 16px rgba(255,201,163,.8)}
+.tlr .date{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#fff;color:var(--deep);text-shadow:none}
+.tlr .date.chip{background:var(--hl);color:var(--ink)}
+.tlr b{display:inline;font-size:13.5px;margin-left:6px}
+.tlr p{font-size:12.5px;line-height:1.38;color:var(--muted);margin-top:4px}
+
+/* white notes */
+.note{padding:13px 16px}
+.note .lbl{color:var(--ink2)}
+.note p{font-size:13.5px;line-height:1.4;margin-top:4px;color:var(--ink)}
+.note p b{color:var(--deep)}
+.bets{padding:6px 16px}
+.bets>div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;align-items:baseline}
+.bets>div+div{border-top:1px solid rgba(11,22,64,.12)}
+.bets .lbl{color:var(--ink2)}
+.bets p{font-size:13px;line-height:1.38;color:var(--ink)}
+.bets p b{color:var(--deep)}
+
+/* take */
+.quote{padding:18px}
+.quote p{font-size:15px;line-height:1.55;font-weight:500}
+.quote p em{font-style:normal;font-weight:700;color:var(--hl)}
+.quote span{display:block;margin-top:12px;font-size:12px;font-weight:600;color:var(--hl);text-align:right}
+.ipo{padding:14px 16px}
+.ipo .lbl{color:var(--ink2)}
+.ipo p{font-family:var(--serif);font-size:18px;line-height:1.3;margin-top:5px}
+.ipo p em{font-style:normal;color:var(--deep)}
+.ipo .f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ipo .f div{border-top:1px solid rgba(11,22,64,.18);padding-top:7px}
+.ipo .f b{display:block;font-size:14px;font-weight:700;color:var(--deep)}
+.ipo .f span{display:block;font-size:10.5px;line-height:1.3;color:var(--ink2);margin-top:2px}
+.end{display:flex;gap:8px}
+.end button{flex:1;padding:12px;border-radius:14px;font-size:13.5px;font-weight:600;background:#fff;color:var(--deep);text-shadow:none}
+.disc{font-size:10.5px;line-height:1.45;color:var(--faint);text-align:center}
+
+/* cover timeline */
+.tlw{padding:14px 14px 12px}
+.tl{position:relative;height:116px;margin-top:4px}
+.tl .axis{position:absolute;left:0;right:0;bottom:22px;height:1px;background:rgba(255,255,255,.4)}
+.tl .dot{position:absolute;width:9px;height:9px;border-radius:50%;transform:translateX(-50%) scale(0);transition:transform .45s var(--ease)}
+.on .tl .dot{transform:translateX(-50%) scale(1)}
+.tl .dot.a{background:var(--tred);box-shadow:0 0 8px rgba(232,66,74,.7)}
+.tl .dot.o{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7)}
+.tl .lab{position:absolute;bottom:0;font-size:10.5px;font-weight:600;color:var(--faint);transform:translateX(-50%);white-space:nowrap}
+.tl .band{position:absolute;bottom:22px;height:94px;border-radius:10px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4)}
+.tl .bandlab{position:absolute;top:5px;left:6px;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+/* vertical bars */
+.vb{display:flex;align-items:flex-end;gap:5px;height:112px;margin-top:10px}
+.vb .c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.vb .val{font-size:10px;font-weight:700;margin-bottom:4px;white-space:nowrap}
+.vb .col{width:100%;border-radius:7px 7px 3px 3px;background:rgba(255,255,255,.55);height:0;transition:height 1.1s var(--ease) .2s}
+.on .vb .col{height:calc(var(--h) * .68)}
+.vb .col.me{background:linear-gradient(180deg,#fff,var(--hl));box-shadow:0 0 18px rgba(255,201,163,.5)}
+.vb .col.red{background:var(--tred);box-shadow:0 0 18px rgba(232,66,74,.45)}
+.vb .yr{font-size:10px;font-weight:600;color:var(--faint);margin-top:5px;white-space:nowrap}
+.chartw{padding:14px 14px 12px}
+.chartw .cap{font-size:10.5px;line-height:1.35;color:var(--faint);margin-top:8px}
+
+/* tags + record */
+.tg{display:inline-block;font-size:10px;font-weight:700;line-height:1.3;padding:2px 8px;border-radius:999px;white-space:nowrap;text-shadow:none;vertical-align:1px}
+.tg.h{background:var(--tred);color:#fff}
+.tg.o{background:#fff;color:var(--deep)}
+.tg.i{background:var(--hl);color:var(--ink)}
+.tg.u{border:1px solid var(--hl);color:var(--hl)}
+.tg.d{border:1px solid rgba(255,255,255,.85);color:#fff}
+.tgs{display:flex;flex-wrap:wrap;gap:6px}
+.recw{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.rec{padding:2px 14px 10px;overflow-y:auto;scrollbar-width:none;min-height:0;flex:1 1 auto;overscroll-behavior:contain}
+.rec::-webkit-scrollbar{display:none}
+.rec h4{font-size:11.5px;font-weight:700;color:var(--hl);padding:12px 0 6px}
+.rr{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.2)}
+.rr .d{font-size:11px;font-weight:600;color:var(--faint);line-height:1.35}
+.rr b{font-size:13px;font-weight:700;margin-right:6px}
+.rr p{font-size:12px;line-height:1.38;color:var(--muted);margin-top:3px}
+.full .inner::before{display:none}
+.full .v{flex:1 1 auto;min-height:0}
+
+/* sheets */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(4,8,23,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:21;left:50%;bottom:0;width:100%;max-width:440px;transform:translate(-50%,105%);transition:transform .55s var(--ease);border-radius:28px 28px 0 0;padding:12px 22px 24px;max-height:86svh;overflow-y:auto;background:linear-gradient(160deg,rgba(32,54,132,.98),rgba(4,8,23,.98));border:1px solid var(--line);border-bottom:0;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.sheet.open{transform:translate(-50%,0)}
+.grab{width:42px;height:5px;border-radius:5px;background:rgba(255,255,255,.4);margin:0 auto 16px}
+.sheet .k{font-size:12px;font-weight:600;color:var(--hl);margin-bottom:8px}
+.sheet h3{font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.1;margin-bottom:12px}
+.sheet h3 em{font-style:normal;color:var(--hl)}
+.sheet p{font-size:15px;line-height:1.55;color:var(--muted)}
+.sheet p+p{margin-top:10px}
+.sheet p b{color:#fff}
+.sheet .close{margin-top:18px;width:100%;padding:13px;border-radius:14px;background:#fff;color:var(--deep);font-weight:600;text-shadow:none}
+.toclist{list-style:none}
+.toclist li button{width:100%;display:grid;grid-template-columns:30px 1fr;gap:6px;text-align:left;padding:11px 0;border-top:1px solid rgba(255,255,255,.25);font-size:15px;color:var(--muted)}
+.toclist li button span{font-size:11px;color:var(--faint);padding-top:3px}
+.toclist li button.on{color:#fff;font-weight:600}.toclist li button.on span{color:var(--hl)}
+.rail{display:none}
+
+@media (max-height:760px){
+  .inner{padding-top:68px;gap:10px;padding-bottom:52px}
+  h1{font-size:31px}h2{font-size:25px}.body{font-size:14px}.sub{font-size:13.5px}
+}
+@media (min-width:700px) and (max-width:1019px){.inner,.chrome,.sheet{max-width:560px}}
+@media (min-width:1020px){
+  .chrome{max-width:none;left:0;transform:none;padding:20px 40px}
+  .bars,.brand{max-width:1200px}
+  .inner{max-width:1240px;padding:110px 48px 56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(40px,5vw,88px);align-items:center;align-content:center}
+  .inner::before,.fillgap{display:none}
+  .copy{display:flex;flex-direction:column;gap:clamp(14px,1.4vw,22px);grid-column:1}
+  .v{grid-column:2;grid-row:1;zoom:1.25;max-width:460px;width:100%;justify-self:center}
+  h1{font-size:clamp(48px,4.4vw,78px)}h2{font-size:clamp(40px,3.6vw,64px)}
+  .body,.sub{font-size:clamp(17px,1.3vw,22px)}
+  .eyebrow{font-size:clamp(12.5px,.9vw,15px)}
+  .concept{font-size:clamp(12px,.85vw,14px)}
+  .disc{font-size:clamp(10.5px,.8vw,13px);text-align:left}
+  .full .v{zoom:1.1;height:min(70vh,720px)}
+  .sheet{max-width:560px;bottom:50%;border-radius:28px;border-bottom:1px solid var(--line);transform:translate(-50%,calc(50% + 100vh))}
+  .sheet.open{transform:translate(-50%,50%)}
+  .nudge{display:none}
+  .navbtn{display:grid;position:fixed;z-index:6;left:28px;width:48px;height:48px;border-radius:50%;place-items:center;background:rgba(255,255,255,.18);border:1px solid var(--line);font-size:18px}
+  .navbtn.up{bottom:92px}.navbtn.dn{bottom:34px}
+}
+@media (min-width:1440px){.v{zoom:1.38}}
+@media (min-width:1280px){
+  .slide{padding-right:290px}
+  .cnt button{display:none}
+  .rail{display:block;position:fixed;z-index:6;right:28px;top:50%;transform:translateY(-50%);width:250px}
+  .rail .glass{padding:16px 18px}
+  .rail .glass+.glass{margin-top:12px}
+  .rail .toclist li button{font-size:13px;padding:7px 0}
+  .rail .tgs{margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="stars"></div>
+<div class="grain"></div>
+<div class="chrome">
+  <div class="bars" id="bars"></div>
+  <div class="brand"><div class="dd"><b>DD</b>Rabbit hole · Cyber</div><div class="cnt"><span id="count">01 / 11</span><button id="tocBtn" aria-label="Contents">⋯</button></div></div>
+</div>
+<div class="nudge" id="nudge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg><span id="nudgeT">Tap or swipe up</span></div>
+<button class="navbtn up" id="navUp" aria-label="Previous">↑</button>
+<button class="navbtn dn" id="navDn" aria-label="Next">↓</button>
+
+<aside class="rail">
+  <div class="glass"><div class="lbl">In this story</div><ol class="toclist" id="railToc"></ol></div>
+  <div class="glass"><div class="lbl">How we tag incidents</div>
+    <div class="tgs"><span class="tg h">Hack</span><span class="tg i">Incident</span><span class="tg o">Outage</span><span class="tg u">Unconfirmed cyber attack</span><span class="tg d">Date unconfirmed</span></div></div>
+</aside>
+
+<main class="deck" id="deck">
+
+<!-- 01 HOOK -->
+<section class="slide" data-t="Did AI break the internet?">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">01 · Cyber, decoded</div>
+   <h1 class="rv">Did AI just <em>break the internet's locks?</em></h1>
+   <p class="sub rv">No confirmation yet, but $6.3bn has been stolen, the CIA has been hacked and thousands of US flights were grounded.</p>
+   <p class="body rv">Between 29 Oct and 28 Nov <b>we checked <span id="nAll">51</span> reported incidents</b> against the news. Here's what actually happened.</p>
+   <i class="fillgap"></i>
+  </div>
+  <div class="v rv">
+   <div class="duo">
+    <div class="glass co st"><span class="lbl"><i style="background:var(--tred)"></i>Attacks</span><b id="nA">31</b><span class="s">Hacks and security incidents we could confirm</span></div>
+    <div class="glass co st"><span class="lbl"><i style="background:#fff"></i>Outages</span><b id="nO">10</b><span class="s">Big systems down with no attack reported</span></div>
+   </div>
+   <div class="glass tlw st">
+    <div class="lbl">Every confirmed incident, by day</div>
+    <div class="tl" id="timeline"></div>
+   </div>
+   <div class="fine">Dates are when each incident started or was disclosed. Full record on slide 11.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 02 BINANCE -->
+<section class="slide" data-t="The $6.3bn heist">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">02 · The heist</div>
+   <h2 class="rv">$6.3bn left Binance <em>in about 20 minutes.</em></h2>
+   <p class="body rv">The FBI blamed <b>TraderTraitor</b>, a North Korean state hacking unit. Binance traced the break-in to its engineers' hacked laptops, one of them compromised through a fake job interview.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="statehack"><i></i>Who are state hackers?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass viz br2 st">
+    <div class="lbl">Biggest crypto thefts on record</div>
+    <div><span>Binance <small>29 Oct 2026</small></span><div class="bar me"><i style="--w:100%"></i><em>$6.3bn</em></div></div>
+    <div><span>Bybit <small>Feb 2025, the old record</small></span><div class="bar lo"><i style="--w:24%"></i><em>$1.5bn</em></div></div>
+    <div><span>Where the $6.3bn is now <small>as of 12 Nov</small></span><div class="split"><i style="--w:43%">$2.7bn frozen</i><i>~$3.6bn still out</i></div></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">Key idea</div><p>Elliptic, a blockchain analytics firm, called it <b>almost certainly the largest known theft of any kind</b>, crypto or not.</p></div>
+   <div class="fine">Frozen total includes $1.2bn+ the US moved to seize. Source: AP, Reuters, Al Jazeera, BleepingComputer</div>
+  </div>
+ </div>
+</section>
+
+<!-- 03 WASHINGTON -->
+<section class="slide" data-t="Five US agencies breached">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">03 · Washington</div>
+   <h2 class="rv">Five US agencies disclosed breaches <em>in 12 days.</em></h2>
+   <p class="body rv">The CIA, the FBI and the Treasury were all hit. Officials say <b>classified networks weren't touched</b> at the CIA or the Air Force, but the White House is now reorganising how it runs cyber.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="unclass"><i></i>What's an unclassified network?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass tline st">
+    <div class="lbl">Who disclosed what</div>
+    <div class="tlr"><i></i><span class="date">16-19 Nov</span><b>Agriculture</b><p>A security incident took apps offline, including farm payment tools.</p></div>
+    <div class="tlr"><i></i><span class="date">21 Nov</span><b>FBI</b><p>Apparent hack of NCIC, the crime database police check at traffic stops.</p></div>
+    <div class="tlr"><i class="hot"></i><span class="date chip">24 Nov</span><b>CIA and ODNI</b><p>An unclassified intelligence system was breached. Investigators reportedly suspect an AI hacking tool.</p></div>
+    <div class="tlr"><i></i><span class="date">24 Nov</span><b>Treasury's FinCEN</b><p>Unauthorised access to some systems, so banks got until 30 Dec to file reports.</p></div>
+    <div class="tlr"><i></i><span class="date">27-28 Nov</span><b>Air Force</b><p>Hackers got into its Cloud One platform in early 2026. A source told AP it was a minor nuisance.</p></div>
+   </div>
+   <div class="fine">Source: AP, CNN, Washington Times, The Hacker News, Nextgov, Federal News Network</div>
+  </div>
+ </div>
+</section>
+
+<!-- 04 OUTAGES -->
+<section class="slide" data-t="The outage week">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">04 · The outage week</div>
+   <h2 class="rv">Then Outlook, the FAA and Apple <em>went down.</em></h2>
+   <p class="body rv">Outlook was out worldwide for about a day. The FAA's ground stop led to about <b>12,500 cancelled flights</b>, and AP reported that patches made after AI flagged problems were a likely cause.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="ground"><i></i>What's a ground stop?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass viz br2 tight st">
+    <div class="lbl">How long each was down</div>
+    <div><span>Outlook and Microsoft 365 <small>12-13 Nov</small></span><div class="bar me"><i style="--w:100%"></i><em>~24 hrs</em></div></div>
+    <div><span>Apple iCloud, App Store, Pay <small>17 Nov</small></span><div class="bar lo"><i style="--w:19%"></i><em>~4.5 hrs</em></div></div>
+    <div><span>US flights, FAA ground stop <small>13 Nov</small></span><div class="bar lo"><i style="--w:17%"></i><em>4+ hrs</em></div></div>
+    <div><span>Amazon Web Services <small>15 Nov</small></span><div class="bar lo"><i style="--w:13%"></i><em>~3 hrs</em></div></div>
+    <div><span>United Airlines <small>16 Nov</small></span><div class="bar lo"><i style="--w:6%"></i><em>90+ min</em></div></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">Key idea</div><p>Microsoft, the FAA, JPMorgan, United and Apple all said there was <b>no sign of an attack</b>. AWS hasn't given a cause.</p></div>
+   <div class="fine">JPMorgan, Workday and PlayStation also had outages that week. Source: Microsoft, FAA, AP, Fortune, TechRepublic</div>
+  </div>
+ </div>
+</section>
+
+<!-- 05 SUPPLY CHAIN -->
+<section class="slide" data-t="Hack one, reach hundreds">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">05 · The side door</div>
+   <h2 class="rv">Almost half of all breaches <em>now involve a supplier.</em></h2>
+   <p class="body rv">Attackers now go after the smaller firms big companies depend on, because <b>one hacked supplier can reach hundreds of customers at once.</b></p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="supply"><i></i>What's a supply chain attack?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass viz br2 tight st">
+    <div class="lbl">Share of breaches involving a third party</div>
+    <div><span>Verizon's 2026 report <small>latest</small></span><div class="bar me"><i style="--w:48%"></i><em>48%</em></div></div>
+    <div><span>Verizon's 2025 report <small>a year earlier</small></span><div class="bar"><i style="--w:30%"></i><em>30%</em></div></div>
+   </div>
+   <div class="glass hubw st">
+    <div class="lbl">16 Nov · Optimizely, marketing software used by Zoom and Salesforce</div>
+    <div class="how">
+     <div><b>1</b><span>website-testing tool hacked</span></div><i>→</i>
+     <div><b>178</b><span>organisations' sites ran its bad code</span></div><i>→</i>
+     <div><b>~17 hrs</b><span>before it was shut off</span></div>
+    </div>
+    <div class="cps"><span class="cp lead">BBC</span><span class="cp lead">CNN</span><span class="cp lead">Zoom</span><span class="cp lead">HSBC</span><span class="cp lead">IKEA</span><span class="cp">+173 more</span></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">What it means for you</div><p>Your details can leak from a firm you've never dealt with. JPMorgan, Visa and Mastercard customers had <b>names and emails taken from vendors</b> this month.</p></div>
+   <div class="fine">Verizon's reports cover breaches it studied in each prior year. Source: Verizon DBIR, Tech Aeris, ABC News</div>
+  </div>
+ </div>
+</section>
+
+<!-- 06 PHYSICAL -->
+<section class="slide" data-t="When hacks get physical">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">06 · Hacks get physical</div>
+   <h2 class="rv">Freezers turned into ovens <em>and drones were grounded.</em></h2>
+   <p class="body rv">Some attacks went after machines rather than data. On 2 Nov, <b>supermarket freezers across Europe were set to 50°C</b>, and France's blood service caught a similar attack before any blood was lost.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="itot"><i></i>What's IT vs OT?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="n3">
+    <div class="glass st"><b>8+</b><span>countries where store freezers hit 50°C</span></div>
+    <div class="glass st"><b>110°C</b><span>target set on blood-bank freezers</span></div>
+    <div class="glass st"><b>4,597</b><span>supercomputer users' logins at risk</span></div>
+   </div>
+   <div class="glass gt st" style="--c:1fr 56px">
+    <div class="gr" style="border-top:0"><div><b>Quantum Systems</b><small>An $8bn German drone maker; the military grounded its drones after a malicious update</small></div><div class="dt r">12 Nov</div></div>
+    <div class="gr"><div><b>Fugaku, Japan</b><small>Once the world's fastest supercomputer, offline after a break-in</small></div><div class="dt r">14 Nov</div></div>
+    <div class="gr"><div><b>Equinor, Norway</b><small>Office IT attacked while gas production carried on</small></div><div class="dt r">17 Nov</div></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">Key idea</div><p>The software that runs machines is now a target, so a hack can <b>spoil food or ground aircraft</b> as well as leak data.</p></div>
+   <div class="fine">Source: AP, Cybernews, Newsweek, BleepingComputer, RIKEN, Equinor</div>
+  </div>
+ </div>
+</section>
+
+<!-- 07 EUROPE + UK -->
+<section class="slide" data-t="Europe and the UK">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">07 · Europe and the UK</div>
+   <h2 class="rv">Governments are Europe's <em>most-attacked sector.</em></h2>
+   <p class="body rv">Public bodies hold data on almost everyone, which makes them a prize. In the EU, <b>nearly a third of cyber incidents</b> hit public administration, nearly four times more than any other sector.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="phishing"><i></i>What's phishing?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass viz br2 tight st">
+    <div class="lbl">Share of EU cyber incidents in 2025, by sector</div>
+    <div><span>Public administration</span><div class="bar me"><i style="--w:100%"></i><em>31.8%</em></div></div>
+    <div><span>Business services</span><div class="bar lo"><i style="--w:27%"></i><em>8.5%</em></div></div>
+    <div><span>Transport</span><div class="bar lo"><i style="--w:25%"></i><em>8%</em></div></div>
+    <div><span>Manufacturing</span><div class="bar lo"><i style="--w:22%"></i><em>6.9%</em></div></div>
+   </div>
+   <div class="n3">
+    <div class="glass st"><b>13</b><span>confirmed attacks in Europe and the UK this month</span></div>
+    <div class="glass st"><b>22m</b><span>people in France, nearly 1 in 3, had their details taken</span></div>
+    <div class="glass st"><b>13.2m</b><span>UK pensioners paid by the DWP, which was attacked</span></div>
+   </div>
+   <div class="fine">Our count leaves out Russia. DWP pension payments were unaffected. Source: ENISA, INSEE, DWP, BBC, Cybernews</div>
+  </div>
+ </div>
+</section>
+
+<!-- 08 AI -->
+<section class="slide" data-t="AI joins the attackers">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">08 · AI joins the attackers</div>
+   <h2 class="rv">AI hacking tools <em>showed up in real attacks.</em></h2>
+   <p class="body rv">On 13 Nov the FBI warned that hackers are using ARTEX, an AI tool, in real attacks. <b>The EU confirmed it was hit with it</b>, and investigators reportedly suspect it at the CIA.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="pentest"><i></i>What's penetration testing?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="n3">
+    <div class="glass st"><b>&lt;3 hrs</b><span>to full admin access, says the FBI</span></div>
+    <div class="glass st"><b>1,600+</b><span>ARTEX control panels exposed online</span></div>
+    <div class="glass st"><b>44 hrs</b><span>for an attacker to cross ~10 Barracuda cloud accounts</span></div>
+   </div>
+   <div class="glass tline st">
+    <div class="lbl">Where it showed up</div>
+    <div class="tlr"><i></i><span class="date">1-2 Nov</span><b>Barracuda</b><p>A US security firm with 200,000+ customers was hacked itself, through a vendor's old cloud key.</p></div>
+    <div class="tlr"><i class="hot"></i><span class="date chip">16 Nov</span><b>Google</b><p>First time it saw AI find and exploit flaws with no human involved.</p></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">Key idea</div><p>ARTEX was built to help companies test their own defences, so <b>defenders and attackers now use the same tool.</b></p></div>
+   <div class="fine">Source: FBI alert, Google Threat Intelligence, Barracuda, Washington Times</div>
+  </div>
+ </div>
+</section>
+
+<!-- 09 DD TAKE + HISTORY -->
+<section class="slide" data-t="DD take: is it getting worse?">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">09 · DD take</div>
+   <h2 class="rv">Cybercrime losses are up <em><span style="white-space:nowrap">14-fold</span> in ten years.</em></h2>
+   <p class="body rv">Binance's $6.3bn alone beats <b>any full year of crypto theft</b> Chainalysis has recorded, including the previous worst, about $3.7bn in 2022.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="pvnp"><i></i>Has AI cracked encryption?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass chartw st">
+    <div class="lbl">Cybercrime losses reported to the FBI, $bn</div>
+    <div class="vb">
+     <div class="c"><div class="val">1.5</div><div class="col" style="--h:7%"></div><div class="yr">'16</div></div>
+     <div class="c"><div class="val">1.4</div><div class="col" style="--h:7%"></div><div class="yr">'17</div></div>
+     <div class="c"><div class="val">2.7</div><div class="col" style="--h:13%"></div><div class="yr">'18</div></div>
+     <div class="c"><div class="val">3.5</div><div class="col" style="--h:17%"></div><div class="yr">'19</div></div>
+     <div class="c"><div class="val">4.2</div><div class="col" style="--h:20%"></div><div class="yr">'20</div></div>
+     <div class="c"><div class="val">6.9</div><div class="col" style="--h:33%"></div><div class="yr">'21</div></div>
+     <div class="c"><div class="val">10.3</div><div class="col" style="--h:49%"></div><div class="yr">'22</div></div>
+     <div class="c"><div class="val">12.5</div><div class="col" style="--h:60%"></div><div class="yr">'23</div></div>
+     <div class="c"><div class="val">16.6</div><div class="col" style="--h:79%"></div><div class="yr">'24</div></div>
+     <div class="c"><div class="val">20.9</div><div class="col me" style="--h:100%"></div><div class="yr">'25</div></div>
+    </div>
+    <div class="lbl" style="margin-top:14px">Ransomware attacks, NCC Group</div>
+    <div class="how" style="margin-top:8px">
+     <div><b>2.7k</b><span>in 2021</span></div><i>→</i>
+     <div><b>7.9k</b><span>in 2025, a record</span></div><i>→</i>
+     <div><b>7.3k</b><span>in 2026 by September</span></div>
+    </div>
+   </div>
+   <div class="glass quote st"><p>Losses keep climbing, but November's real disruption came from giants breaking their own systems. <em>The next big one is more likely to be a bad update than a hacker.</em> And despite the P vs NP rumours, there's no evidence AI has cracked encryption.</p><span>DD take</span></div>
+   <div class="fine">FBI figures are losses reported by US victims, including scams. Source: FBI IC3, NCC Group, Chainalysis</div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 CYBER SECURITY COMPANIES -->
+<section class="slide" data-t="Cyber security companies">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">10 · Cyber security companies</div>
+   <h2 class="rv">A record month for hacks, <em>but not for cyber stocks.</em></h2>
+   <p class="body rv">You'd expect security firms to win when hacks pile up. Instead CrowdStrike, one of the biggest, <b>fell about 11% in November</b>, and the month's big news was its <b>$43.9bn deal to buy Zscaler</b>.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="platform"><i></i>Why buy Zscaler?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass tline st">
+    <div class="lbl">How cyber stocks moved in November</div>
+    <div class="tlr"><i></i><span class="date">5 Nov</span><b>Sold with AI</b><p>CrowdStrike −9%, Palo Alto −8% and Cloudflare −9% as the AI trade unwound.</p></div>
+    <div class="tlr"><i></i><span class="date">19 Nov</span><b>Palo Alto beats</b><p>Strong results lifted the group: Palo Alto +6%, CrowdStrike +7%, Zscaler +8%.</p></div>
+    <div class="tlr"><i class="hot"></i><span class="date chip">23 Nov</span><b>The big deal</b><p>CrowdStrike agreed to buy Zscaler. Zscaler jumped 18% and CrowdStrike fell 9%.</p></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">Key idea</div><p>Hacks grow the security market over years, but share prices move on <b>earnings, deals and the AI mood</b>, so a big hack is rarely a quick win for these stocks.</p></div>
+   <div class="fine">Even security firms were hacked this month: Barracuda, 1Password, DigiCert. Not investment advice. Source: CNBC, Yahoo Finance, Benzinga, MarketBeat, Gartner</div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 FULL RECORD -->
+<section class="slide full" data-t="Full record">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">11 · Full record</div>
+   <h2 class="rv">Every incident, <em>tagged.</em></h2>
+   <p class="body rv"><span id="nC">41</span> confirmed incidents, plus <span id="nT">10</span> widely shared ones we've tagged because they were outages, unconfirmed or on the wrong date.</p>
+   <div class="foot rv"><button class="concept" data-s="disclosure"><i></i>What's a disclosure date?<span class="q">?</span></button></div>
+   <div class="end rv"><button id="restart">Start again ↺</button></div>
+   <p class="disc rv">Education, not advice. Sources are listed on each slide.</p>
+  </div>
+  <div class="v rv">
+   <div class="tgs st"><span class="tg h">Hack</span><span class="tg i">Incident</span><span class="tg o">Outage</span><span class="tg u">Unconfirmed cyber attack</span><span class="tg d">Date unconfirmed</span></div>
+   <div class="glass recw st"><div class="rec" id="rec"></div></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="k" id="sk"></div><div id="sb"></div><button class="close">Got it</button></div>
+
+<script>
+(function(){
+  // [date, org, tag, text, dayIndex (0 = 29 Oct)]
+  const LOG=[
+    ["29 Oct","Binance","h","$6.3bn in crypto stolen. FBI blames North Korea's TraderTraitor. $2.7bn+ frozen, and the US has moved to seize $1.2bn+ of it.",0],
+    ["1-2 Nov","Barracuda","h","US security firm with 200,000+ customers. About 10 cloud accounts crossed in 44 hours using an old vendor key; linked to the ARTEX AI tool.",3],
+    ["1-2 Nov","Beget","h","Wiper malware destroyed this Russian host's cloud data; rebuilding from scratch.",3],
+    ["2 Nov","European supermarkets","h","Fridges and freezers set to 50°C in at least eight countries; food thrown away.",4],
+    ["2 Nov","EFS, French blood service","h","Freezers at three sites set to reach 110°C via a contractor's system. Alarms caught it; nothing lost.",4],
+    ["2-4 Nov","DreamHost","h","US web-hosting company. FTP/SFTP logins and some webmail sessions stolen between August and 23 Oct.",5],
+    ["4 Nov","Queens Public Library","h","Ransomware knocked out Wi-Fi, computers and the app at all 66 branches.",6],
+    ["5-6 Nov","DigiCert","h","Issues the security certificates behind the padlock on websites. Archived customer contacts and some ID documents accessed in June and July.",7],
+    ["10 Nov","Poland, ePUAP","h","National e-government portal taken offline after an attack was detected and stopped.",12],
+    ["11 Nov","ConnectWise","h","Makes remote-support software IT firms use to run clients' computers. ScreenConnect hijacked to reach those clients.",13],
+    ["11 Nov","Maersk","h","The Danish shipping giant. Data breach confirmed on a legacy system; ransomware group demanding $5m.",13],
+    ["12 Nov","Expedia","h","Reached through a third-party data platform. n0n claims ~1bn records; Expedia hasn't confirmed that.",14],
+    ["12 Nov","TSMC","h","The world's biggest chipmaker. Current and former employee data leaked via a cloud provider; its own systems weren't breached.",14],
+    ["12-13 Nov","Quantum Systems","h","An $8bn German drone maker. The military grounded its drones after a malicious update; now flying again.",14],
+    ["12-13 Nov","Microsoft Outlook, Teams, Copilot","o","About 24 hours down globally. Microsoft says there was no malicious activity.",14],
+    ["13 Nov","US FAA","o","Nationwide ground stop for 4+ hours; about 12,500 flights cancelled that day.",15],
+    ["13-14 Nov","Workday","o","HR and payroll software. A disaster-recovery test hit live systems; staff at about 11,500 organisations locked out.",15],
+    ["14 Nov","Fugaku, RIKEN","h","Supercomputer offline after intruders used a public dashboard; up to 4,597 users' logins at risk.",16],
+    ["14-15 Nov","La Poste, Maileva","h","Names and addresses of 22m people taken in a September attack. No bank details.",16],
+    ["15 Nov","Amazon Web Services","o","About 3 hours of sign-in and connectivity failures in US-East-1.",17],
+    ["16 Nov","JPMorgan Chase","o","A software bug disrupted online banking. Not a cyberattack.",18],
+    ["16 Nov","United Airlines","o","90+ minute outage of the weight-and-balance system held departures.",18],
+    ["16 Nov","Optimizely","h","US marketing-software firm. Malicious code served on 178 organisations' websites, including the BBC and HSBC, for ~17 hours.",18],
+    ["16-19 Nov","US Dept of Agriculture","i","Security incident took many apps offline, including farm payment tools.",18],
+    ["16-19 Nov","Transport for London","h","About 265,000 Oyster photocard accounts exposed.",18],
+    ["17 Nov","Apple","o","An internal update broke iCloud, App Store, Apple Music and Apple Pay. Not a cyberattack.",19],
+    ["17 Nov","Equinor","h","Norway's state-backed energy giant. Attack on some IT systems; oil and gas production unaffected.",19],
+    ["17-19 Nov","NSA","o","Internal classified network down. White House: no evidence of a cyberattack.",19],
+    ["18-19 Nov","PlayStation Network","o","Two disruptions around the GTA VI launch. Sony hasn't given a cause.",20],
+    ["19 Nov","JPMorgan, Visa, Mastercard vendors","h","Suppliers hacked; names and emails taken, no card numbers. Visa −2.6%, Mastercard −2% that day.",21],
+    ["19 Nov","European Commission","h","Confirmed an attack using the ARTEX AI tool, detected 22 Oct. No evidence of a staff-wide breach.",21],
+    ["21 Nov","FBI, NCIC","h","Investigating an apparent hack of the national crime database used by police.",23],
+    ["22 Nov","Delta Air Lines","o","System outage. No cyber attack reported.",24],
+    ["24 Nov","CIA and ODNI","h","Unclassified open-source intelligence system breached. ODNI: no disruption to classified systems.",26],
+    ["24 Nov","US Treasury, FinCEN","h","Unauthorised access to a limited set of systems; filing deadlines moved to 30 Dec.",26],
+    ["25 Nov","1Password","h","Password manager. Employee GitHub account hijacked; customer names and emails copied. Vaults not accessed.",27],
+    ["26 Nov","AFP","h","Global news agency. AFP Forum client platform taken offline after an overnight intrusion.",28],
+    ["26-27 Nov","SAP","h","Europe's biggest software company. Stolen staff GitHub tokens used to copy and alter source code; no evidence customer data was touched.",28],
+    ["27 Nov","pCloud Pass","h","Swiss cloud-storage firm. Password manager attack; a small number of emails exposed and login attempts made.",29],
+    ["27-28 Nov","UK DWP","h","Online services taken offline on 27 Nov; BBC confirmed on 28 Nov it was a cyber attack. Payments unaffected.",29],
+    ["27-28 Nov","US Air Force, Cloud One","h","Intrusion from early 2026 disclosed. A source told AP it was a minor nuisance.",29]
+  ];
+  const TAGGED=[
+    ["17 Nov","Rackspace","d","A real breach, but it happened in Dec 2022 to Jan 2023."],
+    ["22-24 Nov","KEPCO","d","A real leak of about 24,000 employees' data, disclosed in early October."],
+    ["20-21 Nov","Ticketmaster","o","Outage reported. No cyber attack reported."],
+    ["23-27 Nov","Allstate","o","Outage reported. No cyber attack reported."],
+    ["20 Nov","McDonald's Japan","u","Reported, but we couldn't find confirmation it was a cyber attack."],
+    ["24 Nov","Swiss AI-agent attacks","u","Reported, but we couldn't find an official statement."],
+    ["25 Nov","Todoist","u","A breach of its cloud systems has been reported; no company statement found."],
+    ["25 Nov","Gatwick Airport","u","Reported, but we couldn't find confirmation it was a cyber attack."],
+    ["25 Nov","Halfords","u","Reported, but we couldn't find confirmation it was a cyber attack."],
+    ["26 Nov","FIFA","u","Reported, but we couldn't find confirmation it was a cyber attack."]
+  ];
+  const TAGS={h:'Hack',o:'Outage',i:'Incident',u:'Unconfirmed cyber attack',d:'Date unconfirmed'};
+  const $=id=>document.getElementById(id);
+  const nA=LOG.filter(r=>r[2]!=='o').length;
+  $('nA').textContent=nA;$('nO').textContent=LOG.length-nA;$('nAll').textContent=LOG.length+TAGGED.length;
+  $('nC').textContent=LOG.length;$('nT').textContent=TAGGED.length;
+
+  // cover timeline
+  const tl=$('timeline'),span=30,stack={},x=d=>(d/span*92+4)+'%';
+  const band=document.createElement('div');band.className='band';band.style.left=x(13.5);band.style.width=(8/span*92)+'%';
+  band.innerHTML='<span class="bandlab">Outage week</span>';tl.appendChild(band);
+  const ax=document.createElement('div');ax.className='axis';tl.appendChild(ax);
+  LOG.forEach((r,k)=>{const d=r[4],s=stack[d]||0;stack[d]=s+1;const e=document.createElement('div');
+    e.className='dot '+(r[2]==='o'?'o':'a');e.style.left=x(d);e.style.bottom=(28+s*12)+'px';e.style.transitionDelay=(.3+k*.025)+'s';e.title=r[1];tl.appendChild(e)});
+  [[0,'29 Oct'],[7,'5 Nov'],[14,'12 Nov'],[21,'19 Nov'],[28,'26 Nov']].forEach(l=>{const e=document.createElement('div');e.className='lab';e.style.left=x(l[0]);e.textContent=l[1];tl.appendChild(e)});
+
+  // record
+  const rec=$('rec');
+  const row=r=>`<div class="rr"><div class="d">${r[0]}</div><div><b>${r[1]}</b><span class="tg ${r[2]}">${TAGS[r[2]]}</span><p>${r[3]}</p></div></div>`;
+  rec.innerHTML=`<h4>Confirmed · ${LOG.length}</h4>`+LOG.map(row).join('')+`<h4>Widely shared, tagged · ${TAGGED.length}</h4>`+TAGGED.map(row).join('');
+
+  // deck
+  const deck=$('deck'),slides=[...document.querySelectorAll('.slide')],bars=$('bars'),count=$('count');
+  slides.forEach(()=>bars.appendChild(document.createElement('i')));const segs=[...bars.children];let cur=0;
+  slides.forEach(s=>s.querySelectorAll('.st').forEach((e,i)=>e.style.transitionDelay=(.12+i*.07)+'s'));
+  const tocHTML=slides.map((s,i)=>`<li><button data-go="${i}"><span>${String(i+1).padStart(2,'0')}</span>${s.dataset.t}</button></li>`).join('');
+  $('railToc').innerHTML=tocHTML;
+  function mark(){document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',+b.dataset.go===cur))}
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=slides.indexOf(e.target);e.target.classList.add('on');
+    segs.forEach((g,i)=>g.classList.toggle('done',i<=cur));count.textContent=String(cur+1).padStart(2,'0')+' / '+slides.length;
+    $('nudge').classList.toggle('hide',cur===slides.length-1);$('nudgeT').textContent=cur===0?'Tap or swipe up':'Next';mark()}})},{root:deck,threshold:.55});
+  slides.forEach(s=>io.observe(s));
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({top:i*deck.clientHeight,behavior:'smooth'})}
+  window.__go=i=>{deck.style.scrollBehavior='auto';deck.scrollTop=i*deck.clientHeight};
+  deck.addEventListener('click',e=>{if(e.target.closest('button,a,.sheet,.gt,.rec'))return;if(getSelection&&String(getSelection()).length)return;
+    if(window.innerWidth>=1020)return;const xx=e.clientX/window.innerWidth;go(xx<0.3?cur-1:cur+1)});
+  $('navUp').onclick=()=>go(cur-1);$('navDn').onclick=()=>go(cur+1);
+  $('restart').onclick=()=>go(0);
+  document.addEventListener('keydown',e=>{if(document.querySelector('.sheet.open')){if(e.key==='Escape')close();return}
+    if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+    if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){close();go(+g.dataset.go)}});
+
+  const S={
+   toc:{k:'In this story',h:'<ol class="toclist">'+tocHTML+'</ol>'},
+   statehack:{k:'02 · The heist',h:`<h3>Who are <em>state hackers?</em></h3><p>State-sponsored hackers are teams that work for a government. The FBI says TraderTraitor is part of North Korea's state hacking operation, and it blamed the same group for the $1.5bn Bybit theft in February 2025. North Korea is believed to use stolen crypto to help fund its weapons programme.</p><p><b>How they got in:</b> Binance traced the break-in to its engineers' laptops. One of them was compromised through a fake job interview.</p><p><b>Where the money is:</b> governments and companies have frozen more than $2.7bn of it, and the US has court approval to seize or restrain more than $1.2bn of that. Roughly $3.6bn is still out there.</p>`},
+   unclass:{k:'03 · Washington',h:`<h3>What's an <em>unclassified network?</em></h3><p>Governments keep secret material on separate, tightly locked networks. Unclassified networks handle everyday work like email, admin and research, so they're easier to reach.</p><p>That doesn't make them harmless. The CIA and ODNI system that was breached analyses open-source intelligence, meaning public data like news, social media and commercial datasets. Knowing what spies are looking at can still reveal a lot.</p><p><b>What officials say:</b> ODNI said there were no disruptions to critical capabilities or classified systems, and an AP source called the Air Force breach a minor nuisance.</p>`},
+   ground:{k:'04 · The outage week',h:`<h3>What's a <em>ground stop?</em></h3><p>It's an order that keeps planes at their departure airport until it's lifted. On 13 Nov the FAA stopped departures across the US for more than four hours, and about 12,500 flights were cancelled that day.</p><p><b>What went wrong:</b> AP reported that software patches made in response to problems flagged by AI were a likely cause.</p><p><b>Why one fault hits everyone:</b> more than 430 million people use Microsoft 365 apps, so when Outlook broke for a day, it broke for offices around the world at once. Investors call this concentration risk.</p>`},
+   supply:{k:'05 · The side door',h:`<h3>What's a <em>supply chain attack?</em></h3><p>It means hacking a company that lots of others trust, so you can reach all of its customers at once. Optimizely helps websites test different versions of a page, which is why its code runs on so many big sites.</p><p><b>It's growing fast.</b> Verizon studies tens of thousands of breaches a year, and in its latest report 48% involved a third party such as a supplier or partner, up from 30% the year before.</p><p><b>Your bank can be a fortress</b> and still leak your details through the firm that sends its marketing emails. JPMorgan, Visa and Mastercard all said vendors leaked customer data this month, with no card numbers taken.</p>`},
+   itot:{k:'06 · Hacks get physical',h:`<h3>What's <em>IT vs OT?</em></h3><p>IT is information technology: email, files and business apps. OT is operational technology: the systems that run machines, like freezers, pipelines and factory lines.</p><p>Keeping them apart helps stop a hack on one reaching the other. Equinor, Europe's biggest gas supplier, had its office IT attacked on 17 Nov while gas production carried on as normal.</p><p>The freezer attacks show what happens when OT can be reached online. In France, the blood service's alarms caught freezers being set to 110°C, and staff moved supplies before anything was lost.</p>`},
+   phishing:{k:'07 · Europe and the UK',h:`<h3>What's <em>phishing?</em></h3><p>It's a fake message pretending to be from someone you trust, like your bank, a delivery firm or the government, designed to get you to click a link or hand over details.</p><p><b>Why leaks make it worse:</b> La Poste's Maileva sends letters for hospitals, landlords and other companies. A scammer who knows your real name, address and who writes to you can make a fake letter look genuine.</p><p><b>Why governments get hit so often:</b> ENISA, the EU's cyber agency, says most incidents against public administration in 2025 were DDoS attacks, which flood a website with traffic until it goes down. They're cheap to run and very visible, which suits activist hackers.</p>`},
+   pentest:{k:'08 · AI joins the attackers',h:`<h3>What's <em>penetration testing?</em></h3><p>It's paying someone to hack you on purpose so you can fix the holes before criminals find them. ARTEX came out in July 2026 as a free, open-source AI tool that automates this.</p><p>Its developer pulled it from GitHub on 8 Oct, but copies and a paid version called ARTEX PRO are still around. The FBI counted more than 1,600 ARTEX control panels exposed online in early November.</p><p><b>Google's warning:</b> on 16 Nov it said it had seen, for the first time, an AI system find software flaws and exploit them with no human involved.</p>`},
+   platform:{k:'10 · Cyber security companies',h:`<h3>Why buy <em>Zscaler?</em></h3><p>Big companies use dozens of security tools from different firms, and they're tired of juggling them. The trend is called <b>platformisation</b>: one vendor that covers as much as possible.</p><p>CrowdStrike is best known for protecting laptops and servers. Zscaler protects the connections between staff, apps and the internet. Together they can sell one bigger package. Zscaler owners get 1.135 CrowdStrike shares for each share they hold.</p><p><b>Why CrowdStrike's shares fell:</b> investors worried about the price and about issuing lots of new shares, even though spending on security keeps growing. Gartner expects $244bn of it worldwide in 2026, up about 12%.</p><p><b>From India:</b> these are US-listed stocks, so Indian investors usually buy them through an app that uses the RBI's Liberalised Remittance Scheme, with its $250,000 yearly limit.</p>`},
+   pvnp:{k:'10 · DD take',h:`<h3>Has AI cracked <em>the world's encryption?</em></h3><p><b>The $1 million question.</b> P vs NP is one of the biggest unsolved problems in computer science. It asks whether every problem whose answer is easy to verify is also easy to solve. Think of a Sudoku puzzle: checking a completed puzzle takes seconds, but solving it can take considerably longer.</p><p><b>Why it matters.</b> If P = NP were proven with a practical algorithm, much of modern cryptography could become obsolete. Banking systems, military communications, cryptocurrency wallets and private messages could all be vulnerable.</p><p><b>What triggered the rumours?</b> On 23 November, both OpenAI and Anthropic published AI-generated proofs claiming to solve VP vs VNP, a closely related mathematical problem that has remained unsolved since 1979. If validated, these would represent historic breakthroughs.</p><p><b>The conspiracy.</b> Amid an extraordinary wave of cyberattacks, speculation emerged that AI laboratories had privately solved P vs NP and were withholding the discovery because of its potentially catastrophic security implications.</p><p><b>The reality.</b> P vs NP remains officially unsolved. While AI is becoming increasingly capable of discovering security vulnerabilities, there is no verified evidence that November's cyberattacks involved breaking the mathematics behind modern encryption.</p><p><b>The threat may be real. The explanation remains unproven.</b></p>`},
+   disclosure:{k:'11 · Full record',h:`<h3>What's a <em>disclosure date?</em></h3><p>It's the day a company or government tells the public about an attack. It can come weeks or months after the attack itself. La Poste's happened in September and was disclosed in November.</p><p><b>Our tags:</b> Hack means a confirmed attack. Incident means a confirmed security problem with no attacker named yet. Outage means systems went down with no attack reported.</p><p>Unconfirmed cyber attack means it was reported, but we couldn't confirm it was an attack. Date unconfirmed means it was real, but it didn't happen in this window.</p>`}
+  };
+  const scrim=$('scrim'),sheet=$('sheet');
+  function close(){sheet.classList.remove('open');scrim.classList.remove('open')}
+  function open(id){const s=S[id];$('sk').textContent=s.k;$('sb').innerHTML=s.h;mark();sheet.scrollTop=0;sheet.classList.add('open');scrim.classList.add('open')}
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>open(b.dataset.s));
+  $('tocBtn').onclick=()=>open('toc');
+  scrim.onclick=close;sheet.querySelector('.close').onclick=close;
+  let y0=null;sheet.addEventListener('touchstart',e=>{if(sheet.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});sheet.addEventListener('touchmove',e=>{if(y0!==null&&e.touches[0].clientY-y0>70){close();y0=null}},{passive:true});
+
+  function fit(){slides.forEach(s=>{if(s.classList.contains('full'))return;const inn=s.querySelector('.inner'),v=s.querySelector('.v');if(!v)return;
+    v.style.zoom='';inn.classList.remove('scroll');const base=parseFloat(getComputedStyle(v).zoom)||1;let z=base;
+    while(inn.scrollHeight>inn.clientHeight+1&&z>base*.8){z-=.03*base;v.style.zoom=z}
+    if(inn.scrollHeight>inn.clientHeight+1)inn.classList.add('scroll')})}
+  window.__fit=fit;
+  let ft;window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);fit();
+})();
+</script>
+<script src="/reports/dd-rabbit-paywall.js?v=10"></script>
+</body>
+</html>
