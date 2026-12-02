@@ -504,10 +504,11 @@ html.rabbit-only .rbh-th svg,html.stock-spotlights-hidden .rbh-th svg{display:bl
 .fp-card .fp-img{margin-bottom:12px}
 .fp-card-h{font-size:20px;line-height:1.2}
 .fp-empty{font-family:var(--sans);font-size:16px;color:var(--muted);text-align:center;padding:40px 0}
-@media(max-width:619px){
+@media(max-width:899px){
  .fp-grid{gap:0}
  .fp-card{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
- .fp-card:first-child{border-top:0;padding-top:0}
+ .fp-row:first-child>.fp-pair:first-child>.fp-card:first-child{border-top:0;padding-top:0}
+ .fp-card-gap{display:none}
  .fp-card .fp-img{grid-row:1/span 3;aspect-ratio:1;margin:0;border-radius:12px}
  .fp-card .fp-img-art{width:62%}
  .fp-card .fp-img-tags,.fp-card .fp-img-ghost,.fp-card .fp-img-free{display:none}
@@ -515,9 +516,6 @@ html.rabbit-only .rbh-th svg,html.stock-spotlights-hidden .rbh-th svg{display:bl
  .fp-card .fp-kicker{font-size:12px;margin:2px 0 4px}
  .fp-card-h{font-size:17px}
  .fp-card .fp-meta{margin-top:6px}
-}
-@media(min-width:620px){
- .fp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
 }
 @media(min-width:900px){
  .fp-hero{grid-template-columns:minmax(0,3.6fr) minmax(0,5.2fr) minmax(0,2.6fr);gap:0;padding:28px 24px 28px;background:rgba(26,61,43,.035);margin:0 -24px}
@@ -528,12 +526,6 @@ html.rabbit-only .rbh-th svg,html.stock-spotlights-hidden .rbh-th svg{display:bl
  .fp-lead-h{font-size:clamp(40px,3.5vw,56px)}
  .fp-centre-h{font-size:clamp(28px,2.4vw,38px);text-align:center;margin-left:12px;margin-right:12px}
  .fp-center-meta{justify-content:center}
- .fp-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
- .fp-card{padding:0 18px}
- .fp-card:nth-child(4n+1){padding-left:0}
- .fp-card:nth-child(4n){padding-right:0}
- .fp-card+.fp-card:not(:nth-child(4n+1)){border-left:1px solid var(--line)}
- .fp-card:nth-child(n+5){margin-top:30px}
 }
 /* hero: newspaper layout */
 .fp-lead-kicker{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--kc,var(--brand));margin-bottom:10px}
@@ -553,23 +545,24 @@ html.rabbit-only .rbh-th svg,html.stock-spotlights-hidden .rbh-th svg{display:bl
 .fp-centre-h{font-weight:500}
 /* fill: columns end level */
 @media(min-width:900px){.fp-centre{display:flex;flex-direction:column}.fp-side{display:flex;flex-direction:column}}
-/* Two smaller picture stories under the centre story (they used to be text links under the lead). */
-/* subgrid rows: picture | kicker | headline | date line up across both cards whatever the photo shapes */
-.fp-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:22px;row-gap:0;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-.fp-more-item{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start;min-width:0}
-.fp-more-item .fp-img{margin-bottom:10px;align-self:start}
-.fp-more-item .fp-img.has-logo{aspect-ratio:auto;align-self:stretch;min-height:110px}
-.fp-more-item .fp-card-h{font-size:18px;line-height:1.22}
-@media(max-width:619px){.fp-more{column-gap:16px}.fp-more-item .fp-card-h{font-size:16px}}
-/* Top stories grid (2 and 4 columns): each card's picture | kicker | headline | date share row tracks with the
-   other cards in its row, so a taller cover never pushes one headline below its neighbours. */
-@media(min-width:620px){
- .fp-grid{row-gap:0}
- .fp-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
- .fp-card .fp-img{align-self:start}
- .fp-card:nth-child(n+3){margin-top:30px}
+/* Story cards: every picture in a row has the same height and keeps its own shape, so a card's width follows its
+   photo (--ar, set by rhFitPhoto; 1.6 for logos and illustrations). Four per row, two on small desktops, a list in the phone shell. */
+@media(min-width:900px){
+ .fp-grid{display:block}
+ .fp-row+.fp-row{margin-top:34px}
+ .fp-pair{display:flex;gap:28px}
+ .fp-pair+.fp-pair{margin-top:34px}
+ .fp-card,.fp-card-gap{flex:var(--ar,1.6) 1 0;min-width:0}
+ .fp-card{position:relative}
+ .fp-card+.fp-card::before{content:"";position:absolute;left:-14px;top:0;bottom:0;border-left:1px solid var(--line)}
+ .fp-card .fp-img{aspect-ratio:var(--ar,1.6)}
 }
-@media(min-width:900px){.fp-card:nth-child(n+3){margin-top:0}.fp-card:nth-child(n+5){margin-top:30px}}
+@media(min-width:1100px){
+ .fp-row{display:flex;gap:36px}
+ .fp-pair{display:contents}
+ .fp-card+.fp-card::before,.fp-pair+.fp-pair .fp-card::before{content:"";position:absolute;left:-18px;top:0;bottom:0;border-left:1px solid var(--line)}
+}
+.fp-card .fp-img-tags,.fp-card .fp-img.has-photo::after{display:none}
 /* Photos carry their own text (posters, logos), so the caption overlay and its darkening gradient are only used
    on illustrated covers. The centre story shows its category as a kicker above the headline instead. */
 .fp-img-ft.has-photo:not(.has-logo) .fp-img-capft,.fp-img-ft.has-photo:not(.has-logo)::after{display:none}
@@ -590,6 +583,22 @@ html.rabbit-only .rbh-th svg,html.stock-spotlights-hidden .rbh-th svg{display:bl
    whatever slot it lands in. Overrides the fixed slot shapes above (16/10, 16/9, square, flex-filled). */
 .fp-img.fp-fit,.fp-lead-photo.fp-fit{aspect-ratio:var(--ar)!important;flex:none!important;min-height:0!important;height:auto!important}
 .fp-fit>img{object-position:50% 50%!important}
+/* Tall photos in the hero are shown whole but narrower and centred, so one poster can't stretch the section. */
+.fp-hero .fp-fit{width:100%;max-width:calc(var(--mh,420px)*var(--ar));margin-left:auto;margin-right:auto}
+@media(min-width:900px){
+ .fp-side .fp-fit{--mh:260px}
+ .fp-lead{display:flex;flex-direction:column}
+ .fp-lead-photo{width:100%}
+ .fp-side{justify-content:space-between}
+ .fp-side .fp-side-dek{display:none}
+}
+/* Phone list: one thumbnail size, whole photo inside it. */
+@media(max-width:899px){
+ .fp-card .fp-img,.fp-card .fp-img.fp-fit{aspect-ratio:4/3!important}
+ .fp-card .fp-img.fp-fit{background:none;border-radius:0}
+ .fp-card .fp-img.fp-fit::before,.fp-card .fp-img.fp-fit::after,.fp-card .fp-img .fp-img-time{display:none}
+ .fp-card .fp-img.fp-fit .fp-photo{object-fit:contain}
+}
 .fp-img.has-logo::after{display:none}
 .fp-img.has-logo{box-shadow:inset 0 0 0 1px var(--line)}
 .fp-img.has-logo .fp-img-capft{color:var(--ink);text-shadow:none;opacity:.7}
@@ -2908,6 +2917,10 @@ const DD_RH_CAT={k:"rabbit-holes",label:"Rabbit Holes",emoji:"🕳️",c:"#4A3B8
    `cats` must use DD_CATS labels so the category chips filter correctly.
    `date` is ISO yyyy-mm-dd and drives ordering — newest becomes the hero. */
 const RH=[
+{k:"buffett-10-biggest-wins",img:"/images/stories/buffett.jpg",title:"Warren Buffett's 10 biggest wins",
+ dek:"What Buffett saw in each of his biggest bets, and what they made him, in 15 swipes.",
+ cats:["Banks & Money","Made in USA"],mins:10,date:"2026-12-02",
+ bg:"#1F2937",art:"signal",emoji:"📈",url:"/reports/buffett-10-biggest-wins.html"},
 {k:"did-ai-break-internets-locks",img:"/images/stories/hacker.jpg",title:"Did AI just break the internet's locks?",
  dek:"Every major hack and outage from 29 Oct to 28 Nov 2026, in 11 swipes. What broke, who got hit, and whether AI was behind it.",
  cats:["Big Tech","AI & Chips"],mins:8,date:"2026-11-29",
@@ -3883,7 +3896,7 @@ function rhPhoto(r){if(!r.img)return '';const logo=r.imgFit==='contain';return `
 function rhFitPhoto(img){
  const box=img&&img.parentNode;if(!box||!img.naturalWidth||!img.naturalHeight)return;
  const ar=Math.min(2.4,Math.max(0.7,img.naturalWidth/img.naturalHeight));
- box.style.setProperty('--ar',ar.toFixed(4));box.classList.add('fp-fit');
+ (box.closest('.fp-card')||box).style.setProperty('--ar',ar.toFixed(4));box.classList.add('fp-fit');
 }
 // Newspaper-style picture: square corners, uppercase caption top-right (like a photo credit line).
 function rhPictureFt(r,cls=''){
@@ -3909,9 +3922,15 @@ function rhNavHtml(){
 const rhKicker=r=>r?`<div class="fp-kicker" style="--kc:${rhCatColor(r)}">${(r.cats||[])[0]||'Rabbit hole'}</div>`:'';
 const rhWhen=r=>`<div class="fp-meta">${rhAgo(r.date)}</div>`;
 function rhCardFp(r){return `<article class="fp-card">${rhPicture(r)}${rhKicker(r)}<h3 class="fp-card-h" ${rhOpen(r)}>${r.title}</h3>${rhWhen(r)}</article>`;}
+// Rows of four cards (two pairs, so small desktops get two per row); short rows are padded so their pictures don't grow.
+function rhGridHtml(list){
+ const pair=p=>`<div class="fp-pair">${[0,1].map(i=>p[i]?rhCardFp(p[i]):'<div class="fp-card-gap" aria-hidden="true"></div>').join('')}</div>`;
+ let out='';
+ for(let i=0;i<list.length;i+=4)out+=`<div class="fp-row">${pair(list.slice(i,i+2))}${pair(list.slice(i+2,i+4))}</div>`;
+ return out;
+}
 function rhFrontPageHtml(all){
- const [lead,centre,side1,side2,rel1,rel2,...rest]=all;
- const related=[rel1,rel2].filter(Boolean);
+ const [lead,centre,side1,side2,...rest]=all;
  // Hero = newspaper layout: text lead | big picture story | small picture + headline-only item.
  const leadHtml=lead?`<article class="fp-col fp-lead">
    <div class="fp-lead-kicker" style="--kc:${rhCatColor(lead)}">${(lead.cats||[])[0]||'Rabbit hole'}</div>
@@ -3920,15 +3939,13 @@ function rhFrontPageHtml(all){
    <div class="fp-meta">${rhAgo(lead.date)}${rhIsTodaysFree(lead)?'<span class="fp-free">✓ Free today</span>':''}</div>
    ${lead.img?`<div class="fp-lead-photo" ${rhOpen(lead)}><img src="${lead.img}" alt="" decoding="async"${lead.imgFit==='cover'?'':' onload="rhFitPhoto(this)"'} onerror="this.parentNode.remove()"></div>`:''}
   </article>`:'';
- // Centre: the big picture story, then the two related stories as small picture cards. Photos keep their own
- // shape (rhFitPhoto), so columns are balanced by content, not by stretching pictures.
- const moreHtml=related.length?`<div class="fp-more">${related.map(r=>`<article class="fp-more-item">${rhPictureFt(r,'fp-img-thumb')}${rhKicker(r)}<h3 class="fp-card-h" ${rhOpen(r)}>${r.title}</h3>${rhWhen(r)}</article>`).join('')}</div>`:'';
- const centreHtml=centre?`<article class="fp-col fp-centre">${rhPictureFt(centre,'fp-img-hero')}${rhKicker(centre)}<h2 class="fp-centre-h" ${rhOpen(centre)}>${centre.title}</h2>${centre.dek?`<p class="fp-centre-dek">${centre.dek}</p>`:''}${rhWhen(centre).replace('fp-meta','fp-meta fp-center-meta')}${moreHtml}</article>`:'';
+ // Centre: the big picture story.
+ const centreHtml=centre?`<article class="fp-col fp-centre">${rhPictureFt(centre,'fp-img-hero')}${rhKicker(centre)}<h2 class="fp-centre-h" ${rhOpen(centre)}>${centre.title}</h2>${centre.dek?`<p class="fp-centre-dek">${centre.dek}</p>`:''}${rhWhen(centre).replace('fp-meta','fp-meta fp-center-meta')}</article>`:'';
  const sideHtml=(side1||side2)?`<aside class="fp-col fp-side">
    ${side1?`<article class="fp-side-item">${rhPictureFt(side1,'fp-img-thumb')}<h3 class="fp-side-h" ${rhOpen(side1)}>${side1.title}</h3>${side1.dek?`<p class="fp-side-dek">${side1.dek}</p>`:''}${rhWhen(side1)}</article>`:''}
    ${side2?`<article class="fp-side-item">${rhPictureFt(side2,'fp-img-thumb')}<h3 class="fp-side-h" ${rhOpen(side2)}>${side2.title}</h3>${side2.dek?`<p class="fp-side-dek">${side2.dek}</p>`:''}${rhWhen(side2)}</article>`:''}
   </aside>`:'';
- const topHtml=rest.length?`<div class="fp-dots" aria-hidden="true"></div><h2 class="fp-top-label">Top stories</h2><div class="fp-grid">${rest.map(rhCardFp).join('')}</div>`:'';
+ const topHtml=rest.length?`<div class="fp-dots" aria-hidden="true"></div><h2 class="fp-top-label">Top stories</h2><div class="fp-grid">${rhGridHtml(rest)}</div>`:'';
  return `<div class="fp">${rhNavHtml()}<section class="fp-hero">${leadHtml}${centreHtml}${sideHtml}</section>${topHtml}</div>`;
 }
 function rhBodyHtml(){
@@ -3938,7 +3955,7 @@ function rhBodyHtml(){
   rhCatsPresent().map(c=>`<button class="cat-chip${libRhCat===c.label?' active':''}" style="--cc:${c.c}" onclick="setRhCat('${c.k}')">${c.label}</button>`).join('')+`</div>`;
  if(libRhCat){
   const f=all.filter(r=>(r.cats||[]).includes(libRhCat));
-  if(RH_FRONT_PAGE)return `<div class="fp">${rhNavHtml()}<div class="fp-grid fp-grid-cat">${f.map(rhCardFp).join('')}</div>${f.length?'':'<div class="fp-empty">Nothing here yet.</div>'}</div>`;
+  if(RH_FRONT_PAGE)return `<div class="fp">${rhNavHtml()}<div class="fp-grid fp-grid-cat">${rhGridHtml(f)}</div>${f.length?'':'<div class="fp-empty">Nothing here yet.</div>'}</div>`;
   return chips+rhFreeBannerHtml()+(f.length
    ?`<div class="rbh-sect">${f.length} in ${libRhCat}</div><div class="rbh-list">${f.map(rhCardHtml).join('')}</div>`
    :`<div class="rbh-empty"><strong>Nothing here yet.</strong>No rabbit holes filed under ${libRhCat}.</div>`);
