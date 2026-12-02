@@ -592,8 +592,11 @@ html.rabbit-only .rbh-th svg,html.stock-spotlights-hidden .rbh-th svg{display:bl
  .fp-side{justify-content:space-between}
  .fp-side .fp-side-dek{display:none}
 }
-/* Phone list: one thumbnail size, whole photo inside it. */
+/* Phone: the lead photo sits above its headline, so two photos never touch (text always separates them).
+   Phone list: one thumbnail size, whole photo inside it. */
 @media(max-width:899px){
+ .fp-lead{display:flex;flex-direction:column}
+ .fp-lead-photo{order:-1;width:100%;margin-top:0;margin-bottom:18px}
  .fp-card .fp-img,.fp-card .fp-img.fp-fit{aspect-ratio:4/3!important}
  .fp-card .fp-img.fp-fit{background:none;border-radius:0}
  .fp-card .fp-img.fp-fit::before,.fp-card .fp-img.fp-fit::after,.fp-card .fp-img .fp-img-time{display:none}
