@@ -1852,6 +1852,37 @@ function stripeSearchValue(value) {
   return String(value || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 }
 const isActiveSub = sub => Boolean(sub && ACTIVE_SUBSCRIPTION_STATUSES.has(normalizeLookup(sub.status)));
+/* Members already marked Pro are re-checked too (every 6 hours), so a cancelled,
+   unpaid or deleted subscription stops giving Pro even if a webhook was missed.
+   Returns true only when Stripe definitely says the saved subscription is no
+   longer live; a network or Stripe outage never takes Pro away. */
+const STRIPE_ACTIVE_RECHECK_MS = 6 * 60 * 60 * 1000;
+async function savedSubscriptionLapsed(db, user) {
+  if (!STRIPE_SECRET_KEY || !user.stripeSubscriptionId) return false;
+  const last = Date.parse(user.subscriptionCheckedAt || '') || 0;
+  if (Date.now() - last < STRIPE_ACTIVE_RECHECK_MS) return false;
+  user.subscriptionCheckedAt = new Date().toISOString();
+  try {
+    const sub = await stripeRequest(`/v1/subscriptions/${encodeURIComponent(user.stripeSubscriptionId)}`);
+    if (isActiveSub(sub)) {
+      applySubscriptionToUser(user, sub);
+      await writeDb(db);
+      return false;
+    }
+    applySubscriptionToUser(user, sub);
+  } catch (error) {
+    if (error.statusCode !== 404) {
+      console.warn('[billing] active recheck:', error.message);
+      await writeDb(db);
+      return false;
+    }
+    // Stripe has no such subscription (deleted, or made in test mode).
+    user.subscriptionStatus = 'canceled';
+    user.subscriptionUpdatedAt = new Date().toISOString();
+  }
+  console.log(`[billing] saved subscription for ${user.userId} is no longer active (${user.subscriptionStatus})`);
+  return true;
+}
 /* Find the member's active Stripe subscription. Each lookup runs on its own
    (an error in one — e.g. a saved customer id Stripe no longer knows — must
    not stop the others) and is recorded in `report` for the "Check my
@@ -1859,7 +1890,10 @@ const isActiveSub = sub => Boolean(sub && ACTIVE_SUBSCRIPTION_STATUSES.has(norma
    stamped with this account id → customers with this email. */
 async function confirmSubscriptionWithStripe(db, user, { search = true, force = false, report = null } = {}) {
   const note = (step, result) => { if (report) report.push({ step, result }); };
-  if (!force && ACTIVE_SUBSCRIPTION_STATUSES.has(user.subscriptionStatus)) return;
+  if (!force && ACTIVE_SUBSCRIPTION_STATUSES.has(user.subscriptionStatus)) {
+    if (!(await savedSubscriptionLapsed(db, user))) return;
+    force = true; // before dropping Pro, look for any other live subscription they have
+  }
   if (!STRIPE_SECRET_KEY) { note('Stripe', 'not configured on this server'); return; }
   const hasIds = Boolean(user.stripeSubscriptionId || user.stripeCustomerId);
   if (!hasIds && !search) return;
@@ -2668,7 +2702,8 @@ app.get('/rabbit-holes/:reportId', (req, res) => {
      Pro                            -> every page
    Locked <section>s are swapped for an empty placeholder (same tag/classes, so
    the deck keeps its page count and layout), and any pop-up sheet that only a
-   locked page links to (data-sheet="x" -> id="sheet-x") is emptied too.
+   locked page links to (data-sheet="x" -> id="sheet-x", or data-s="x" -> the
+   page script's S.x, see blankScriptSheets) is emptied too.
    dd-rabbit-paywall.js reads window.DD_REPORT_ACCESS and reloads the page once
    the free read is claimed. The reader's local date comes in as ?d=YYYY-MM-DD. */
 function freeHalfPageCount(total) {
@@ -2689,6 +2724,80 @@ function elementCloseIndex(html, from, tag) {
   }
   return -1;
 }
+/* Newer decks keep their pop-up notes in the page script instead of the HTML:
+     <button data-s="method">  ->  const S={method:{k:'…',h:'…'}, …}
+   blankScriptSheets empties the entries for the given ids, so a note that only a
+   locked page links to never reaches the browser. It reads the object literal
+   with a small string-aware scanner; if the shape is not what it expects, it
+   leaves the page as it is rather than break the deck. */
+function jsSkipString(src, i) {
+  const quote = src[i];
+  i += 1;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '\\') { i += 2; continue; }
+    if (quote === '`' && c === '$' && src[i + 1] === '{') {
+      const end = jsMatchBracket(src, i + 1);
+      if (end < 0) return -1;
+      i = end + 1;
+      continue;
+    }
+    if (c === quote) return i + 1;
+    i += 1;
+  }
+  return -1;
+}
+function jsMatchBracket(src, i) {
+  let depth = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '"' || c === "'" || c === '`') {
+      i = jsSkipString(src, i);
+      if (i < 0) return -1;
+      continue;
+    }
+    if (c === '{' || c === '[' || c === '(') depth += 1;
+    else if (c === '}' || c === ']' || c === ')') {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+    i += 1;
+  }
+  return -1;
+}
+function blankScriptSheets(html, ids) {
+  if (!ids.size) return html;
+  const start = /\b(?:const|let|var)\s+S\s*=\s*\{/.exec(html);
+  if (!start) return html;
+  const open = start.index + start[0].length - 1;
+  const close = jsMatchBracket(html, open);
+  if (close < 0) return html;
+  const keyRe = /\s*(?:([A-Za-z_$][\w$]*)|'([^'\\]*)'|"([^"\\]*)")\s*:/y;
+  const edits = [];
+  let i = open + 1;
+  while (i < close) {
+    while (i < close && /[\s,]/.test(html[i])) i += 1;
+    if (i >= close) break;
+    keyRe.lastIndex = i;
+    const key = keyRe.exec(html);
+    if (!key) return html;
+    const name = key[1] || key[2] || key[3];
+    const valueStart = keyRe.lastIndex;
+    let j = valueStart;
+    while (j < close && html[j] !== ',') {
+      const c = html[j];
+      if (c === '"' || c === "'" || c === '`') j = jsSkipString(html, j);
+      else if (c === '{' || c === '[' || c === '(') j = jsMatchBracket(html, j) + 1;
+      else j += 1;
+      if (j <= 0) return html;
+    }
+    if (ids.has(name)) edits.push([valueStart, j]);
+    i = j;
+  }
+  let out = html;
+  for (const [from, to] of edits.reverse()) out = `${out.slice(0, from)}{k:'Locked',h:''}${out.slice(to)}`;
+  return out;
+}
 function redactReportHtml(html, allowedFor, access) {
   const deckMatch = /(<main\b[^>]*\bid="deck"[^>]*>)([\s\S]*?)(<\/main>)/i.exec(html);
   if (!deckMatch) return null;
@@ -2697,12 +2806,14 @@ function redactReportHtml(html, allowedFor, access) {
   const allowed = Math.max(1, Math.min(total, allowedFor(total)));
   const keptSheets = new Set();
   const lockedSheets = new Set();
+  const lockedScriptSheets = new Set();
   let index = 0;
   const body = deckMatch[2].replace(/(<section\b[^>]*>)([\s\S]*?)(<\/section>)/gi, (all, open, inner, close) => {
     const sheets = [...inner.matchAll(/data-sheet="([^"]+)"/gi)].map(match => match[1]);
     const locked = index >= allowed;
     index += 1;
     sheets.forEach(id => (locked ? lockedSheets : keptSheets).add(id));
+    if (locked) for (const match of inner.matchAll(/data-s="([^"]+)"/gi)) lockedScriptSheets.add(match[1]);
     if (!locked) return all;
     const tag = open
       .replace(/\sdata-title="[^"]*"/i, ' data-title="Locked"')
@@ -2727,6 +2838,10 @@ function redactReportHtml(html, allowedFor, access) {
     if (innerEnd < 0) continue;
     out = out.slice(0, innerStart) + out.slice(innerEnd);
   }
+  // Script-held notes: blank those linked only from locked pages (a link left on
+  // a readable page, or outside the deck, keeps its note).
+  const stillLinked = new Set([...out.matchAll(/data-s="([^"]+)"/gi)].map(match => match[1]));
+  out = blankScriptSheets(out, new Set([...lockedScriptSheets].filter(id => !stillLinked.has(id))));
   const state = JSON.stringify({ ...access, allowed, total }).replace(/</g, '\\u003c');
   const inject = `<script>window.DD_REPORT_ACCESS=${state};</script>`;
   out = /<\/head>/i.test(out) ? out.replace(/<\/head>/i, `${inject}</head>`) : inject + out;

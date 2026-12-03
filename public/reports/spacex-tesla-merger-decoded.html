@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SpaceX × Tesla Decoded · Daily Dividend</title>
+<meta name="description" content="Who sets the price of the biggest merger ever, in 11 swipes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#040817;--bg1:#0B1640;--bg2:#1A2C6E;
+  --b1:#2A48B8;--b2:#FF8A4C;--b3:#02040D;
+  --hl:#FFC9A3;--ink:#0B1640;--ink2:#4A5680;--deep:#1D3594;
+  --cream:#FFFFFF;--muted:rgba(255,255,255,.92);--faint:rgba(255,255,255,.78);--line:rgba(255,255,255,.5);
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",-apple-system,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg0);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+body{text-shadow:0 1px 2px rgba(2,6,30,.25)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,var(--bg2) 0%,var(--bg1) 45%,var(--bg0) 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.blob.a{width:70vmax;height:70vmax;left:-25vmax;top:-22vmax;background:var(--b1);animation:d1 22s ease-in-out infinite alternate}
+.blob.b{width:55vmax;height:55vmax;right:-22vmax;top:25vh;background:var(--b2);opacity:.16;animation:d2 26s ease-in-out infinite alternate}
+.blob.c{width:60vmax;height:60vmax;left:-10vmax;bottom:-35vmax;background:var(--b3);opacity:.5;animation:d3 30s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(12vmax,10vmax) scale(1.12)}}
+@keyframes d2{to{transform:translate(-14vmax,-8vmax) scale(.9)}}
+@keyframes d3{to{transform:translate(10vmax,-12vmax) scale(1.08)}}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 64% 38%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 62%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 70%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 46% 86%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 80%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 44%,#fff 50%,transparent 51%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.deck{position:fixed;inset:0;z-index:2;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{height:100svh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center;position:relative}
+.inner{width:100%;max-width:440px;height:100%;padding:calc(env(safe-area-inset-top) + 76px) max(18px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 58px) max(18px,env(safe-area-inset-right));display:flex;flex-direction:column;gap:14px;overflow:hidden;scrollbar-width:none}
+.inner::-webkit-scrollbar{display:none}
+.inner.scroll{overflow-y:auto}
+.inner::before{content:"";order:0;flex:1 1 0;min-height:0}
+.copy{display:contents}
+.logo,.eyebrow{order:1}
+h1,h2{order:2}
+.sub{order:2}
+.v{order:3;display:flex;flex-direction:column;gap:10px}
+.body{order:4}
+.fillgap{order:5;flex:1 1 0;min-height:6px}
+.foot{order:6}.end{order:7}.disc{order:8}
+
+/* chrome */
+.chrome{position:fixed;z-index:5;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;padding:calc(env(safe-area-inset-top) + 10px) 16px 14px;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,23,.78),rgba(4,8,23,.3) 70%,transparent)}
+.bars{display:flex;gap:4px}
+.bars i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.bars i.done::after{transform:scaleX(1)}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.dd{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dd b{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#fff;color:var(--deep);font-family:var(--serif);font-size:12px;letter-spacing:0;text-shadow:none}
+.cnt{pointer-events:auto;display:flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+.cnt span{padding:5px 4px 5px 10px}
+.cnt button{padding:3px 10px 5px 6px;font-size:16px;line-height:1;letter-spacing:1px}
+.navbtn{display:none}
+.nudge{position:fixed;z-index:4;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);pointer-events:none;transition:opacity .4s}
+.nudge svg{animation:bob 1.6s ease-in-out infinite}
+.nudge.hide{opacity:0}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* type */
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;opacity:.92;display:flex;gap:8px;align-items:center}
+.eyebrow::before{content:"";width:16px;height:1px;background:currentColor;opacity:.7}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(2,6,30,.3)}
+h1{font-size:clamp(34px,10vw,44px)}
+h2{font-size:clamp(27px,7.8vw,35px)}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--hl)}
+.sub{font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:-4px}
+.sub b{color:#fff;font-weight:600}
+.body{font-size:15px;line-height:1.5;color:var(--muted)}
+.body b{color:#fff;font-weight:600}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.fine{font-size:10.5px;line-height:1.4;color:var(--faint);text-align:center}
+.glass{position:relative;border-radius:22px;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 60%);border:1px solid rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 22px 50px -22px rgba(2,6,30,.7);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 10% 0%,rgba(255,255,255,.2),transparent 50%)}
+.white{background:rgba(255,255,255,.95)!important;color:var(--ink);text-shadow:none}
+.viz{padding:16px}
+.foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.concept{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);transition:transform .2s}
+.concept:active{transform:scale(.96)}
+.concept i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:glow 2.4s ease-in-out infinite}
+.concept .q{font-family:var(--sans);font-size:11px;letter-spacing:0;opacity:.75}
+@keyframes glow{50%{box-shadow:0 0 2px #fff}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.on .rv{opacity:1;transform:none}
+.on .v.rv{transition-delay:.12s}.on .body.rv{transition-delay:.24s}.on .foot.rv{transition-delay:.34s}
+.st{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.on .st{opacity:1;transform:none}
+
+/* hook */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co{padding:16px 14px 15px;display:flex;flex-direction:column;gap:6px}
+.co svg{width:30px;height:30px;margin-bottom:4px;filter:drop-shadow(0 0 10px rgba(255,201,163,.35))}
+.co .lbl{font-size:9.5px}
+.co b{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1;white-space:nowrap}
+.co span.s{font-size:12px;line-height:1.35;color:var(--muted)}
+.plus{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--faint);margin:-2px 0}
+.sum{padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sum .lbl{color:var(--ink2)}
+.sum p{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:4px}
+.sum strong{font-family:var(--serif);font-size:42px;font-weight:700;color:var(--deep);line-height:1;white-space:nowrap}
+
+/* bars */
+.bar{height:30px;border-radius:10px;background:rgba(255,255,255,.14);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.3)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;background:rgba(255,255,255,.55);transition:width 1.2s var(--ease) .2s}
+.on .bar i{width:var(--w)}
+.bar.me i{background:linear-gradient(90deg,#fff,var(--hl));box-shadow:0 0 22px rgba(255,201,163,.5)}
+.bar em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);text-shadow:none;z-index:1}
+.bar.lo em{left:auto;right:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.br2{display:flex;flex-direction:column;gap:12px}
+.br2 span{display:block;font-size:13px;margin-bottom:6px}
+.br2 span small{font-family:var(--mono);font-size:10px;color:var(--faint);margin-left:6px}
+
+/* table */
+.gt{padding:10px 12px 8px}
+.gh,.gr{display:grid;grid-template-columns:var(--c);gap:8px;align-items:center}
+.gh{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:2px 4px 7px}
+.gh.sec{padding-top:10px;color:var(--hl)}
+.gr{padding:9px 4px;border-top:1px solid rgba(255,255,255,.26)}
+.gr b{display:block;font-size:13px;font-weight:700;line-height:1.15}
+.gr small{display:block;font-size:10px;line-height:1.3;color:var(--muted);margin-top:2px}
+.gr .n{font-family:var(--mono);font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
+.gr .n u{display:block;text-decoration:none;font-size:9.5px;font-weight:500;color:var(--faint);margin-top:2px;white-space:normal}
+.gr .r{text-align:right}
+.gr.hl{background:rgba(255,255,255,.95);color:var(--ink);text-shadow:none;border-radius:13px;border-top-color:transparent;margin:3px -4px 0;padding:10px 8px}
+.gr.hl small,.gr.hl .n u{color:var(--ink2)}
+.gr.hl + .gr{border-top-color:transparent}
+.m{font-size:10px;font-weight:700;line-height:1.2;text-align:center;padding:6px 4px;border-radius:9px;text-shadow:none;color:#fff}
+.cps{display:flex;flex-wrap:wrap;gap:4px}
+.cp{font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42);white-space:nowrap}
+.cp.lead{background:#fff;color:var(--ink);border-color:#fff;text-shadow:none}
+
+/* people */
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:13px;background:#fff;color:var(--deep);text-shadow:none;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.av.t{background:var(--hl);color:var(--ink)}
+.tag{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.03em;text-align:right;line-height:1.25;white-space:nowrap}
+.tag u{display:block;text-decoration:none;font-weight:500;color:var(--faint);font-size:9px}
+
+/* stats */
+.n3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.n3 .glass{padding:14px 8px;text-align:center}
+.n3 b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.05;white-space:nowrap}
+.n3 span{display:block;font-size:11px;line-height:1.3;margin-top:5px;color:var(--muted)}
+.n3 .white span{color:var(--ink2)}.n3 .white b{color:var(--deep)}
+
+/* split */
+.splitw{padding:16px;display:flex;flex-direction:column;gap:12px}
+.splitw .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:6px}
+.splitw .row small{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.4)}
+.split i{font-style:normal;display:flex;align-items:center;padding:0 10px;font-family:var(--mono);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+.split i:first-child{background:linear-gradient(90deg,#fff,#E6ECFF);color:var(--deep);text-shadow:none;width:0;transition:width 1.2s var(--ease) .25s}
+.on .split i:first-child{width:var(--w)}
+.split i:last-child{flex:1;background:rgba(255,201,163,.28);justify-content:flex-end;color:#fff}
+
+/* models stepper */
+.mstep{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mstep button{display:flex;align-items:center;gap:7px;padding:8px 8px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);font-size:12px;font-weight:600;text-align:left;line-height:1.15;transition:background .3s,color .3s}
+.mstep button i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:11px;font-weight:700;background:rgba(255,255,255,.25)}
+.mstep button.act{background:#fff;color:var(--ink);text-shadow:none}
+.mstep button.act i{background:var(--deep);color:#fff}
+.mhint{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.mdls{display:grid}
+.mdl{grid-area:1/1;padding:16px;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .4s,transform .45s var(--ease)}
+.mdl.show{opacity:1;transform:none;pointer-events:auto}
+.mdl .t{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.15}
+.mdl p{font-size:13px;line-height:1.42;color:var(--muted);margin-top:6px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kv div{padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.95);color:var(--ink);text-shadow:none}
+.kv b{display:block;font-family:var(--serif);font-size:24px;font-weight:700;line-height:1;color:var(--deep)}
+.kv span{font-size:11px;color:var(--ink2)}
+.mdl .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.nextm{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);white-space:nowrap}
+
+/* scorecard */
+.score{display:grid;grid-template-columns:1fr 1fr;padding:0;border:1.5px solid rgba(255,255,255,.8)!important}
+.score>div{padding:13px;display:flex;flex-direction:column;gap:7px}
+.score>div:nth-child(odd){border-right:1.5px solid rgba(255,255,255,.8)}
+.score>div:nth-child(-n+2){border-bottom:1.5px solid rgba(255,255,255,.8)}
+.score .h{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:2px;text-shadow:none}
+.score .h i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.score b{display:block;font-size:13.5px;line-height:1.2}
+.score b small{display:block;font-family:var(--mono);font-size:10px;font-weight:500;opacity:.88;margin-top:2px}
+.score .g{background:rgba(4,110,72,.78)}.score .g .h i{background:#34D399}
+.score .y{background:rgba(214,138,30,.84)}.score .y .h i{background:#FDE047}
+.score .r{background:rgba(205,60,70,.84)}.score .r .h i{background:#FB7185}
+.score .w{background:rgba(255,255,255,.93);color:var(--ink);text-shadow:none}.score .w .h i{background:#9CA3AF;box-shadow:0 0 0 2px rgba(11,22,64,.25)}
+
+/* invest */
+.gil{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;gap:10px}
+.gil b{font-family:var(--serif);font-size:22px;font-weight:600;display:block;line-height:1.1}
+.gil small{display:block;font-size:11px;color:var(--ink2);margin:3px 0 7px}
+.gil strong{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--deep);line-height:1;text-align:right}
+.gil strong small{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 0;font-weight:500}
+.tk{display:inline-block;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:4px 7px;border-radius:7px;background:#fff;color:var(--deep);text-shadow:none;white-space:nowrap}
+.white .tk{background:var(--deep);color:#fff}
+.ipo{padding:14px 16px}
+.ipo p{font-family:var(--serif);font-size:18px;line-height:1.3;margin-top:5px}
+.ipo p em{color:var(--deep)}
+.ipo .lbl{color:var(--ink2)}
+.ipo .f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ipo .f div{border-top:1px solid rgba(11,22,64,.18);padding-top:7px}
+.ipo .f b{display:block;font-family:var(--mono);font-size:13.5px;font-weight:700}
+.ipo .f span{font-size:10.5px;color:var(--ink2)}
+
+/* take */
+.quote{padding:18px}
+.quote p{font-size:15px;line-height:1.55;font-weight:500}
+.quote p em{font-style:normal;font-weight:700;color:var(--hl)}
+.quote span{display:block;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--hl);text-align:right}
+.quote span::before{content:"— "}
+.end{display:flex;gap:8px}
+.end button{flex:1;padding:12px;border-radius:14px;font-size:13.5px;font-weight:600;background:#fff;color:var(--deep);text-shadow:none}
+.disc{font-size:10.5px;line-height:1.45;color:var(--faint);text-align:center}
+
+.tline{position:relative;padding:16px 16px 4px 18px}
+.tline::before{content:"";position:absolute;left:29px;top:52px;bottom:34px;width:2px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.25));transform-origin:top;transform:scaleY(0);transition:transform 1.4s var(--ease) .2s}
+.on .tline::before{transform:scaleY(1)}
+.tline .lbl{margin-bottom:14px}
+.tlr{position:relative;padding:0 0 15px 32px}
+.tlr i{position:absolute;left:4px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px rgba(255,255,255,.6)}
+.tlr i.hot{background:var(--hl);box-shadow:0 0 0 4px rgba(255,201,163,.3),0 0 16px rgba(255,201,163,.8)}
+.tlr .date{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#fff;color:var(--deep);text-shadow:none;font-weight:700}
+.tlr b{display:block;font-size:14px;margin-top:6px}
+.tlr p{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+
+/* sheets */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(4,8,23,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:21;left:50%;bottom:0;width:100%;max-width:440px;transform:translate(-50%,105%);transition:transform .55s var(--ease);border-radius:28px 28px 0 0;padding:12px 22px calc(env(safe-area-inset-bottom) + 24px);max-height:86svh;overflow-y:auto;background:linear-gradient(160deg,rgba(32,54,132,.98),rgba(4,8,23,.98));border:1px solid var(--line);border-bottom:0;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.sheet.open{transform:translate(-50%,0)}
+.grab{width:42px;height:5px;border-radius:5px;background:rgba(255,255,255,.4);margin:0 auto 16px}
+.sheet .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--hl);margin-bottom:8px}
+.sheet h3{font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.1;margin-bottom:12px}
+.sheet h3 em{color:var(--hl)}
+.sheet p{font-size:15px;line-height:1.55;color:var(--muted)}
+.sheet p+p{margin-top:10px}
+.sheet p b{color:#fff}
+.sheet .close{margin-top:18px;width:100%;padding:13px;border-radius:14px;background:#fff;color:var(--deep);font-weight:600;text-shadow:none}
+.toclist{list-style:none}
+.toclist li button{width:100%;display:grid;grid-template-columns:30px 1fr;gap:6px;text-align:left;padding:11px 0;border-top:1px solid rgba(255,255,255,.25);font-size:15px;color:var(--muted)}
+.toclist li button span{font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:3px}
+.toclist li button.on{color:#fff;font-weight:600}.toclist li button.on span{color:var(--hl)}
+.rail{display:none}
+
+@media (max-height:720px){
+  .inner{padding-top:calc(env(safe-area-inset-top) + 68px);gap:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 56px)}
+  h1{font-size:31px}h2{font-size:25px}.body{font-size:14px}.sub{font-size:13.5px}
+}
+@media (min-width:700px) and (max-width:1019px){.inner,.chrome,.sheet{max-width:560px}}
+@media (min-width:1020px){
+  .chrome{max-width:none;left:0;transform:none;padding:20px 40px}
+  .bars,.brand{max-width:1200px}
+  .inner{max-width:1240px;padding:110px 48px 56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(40px,5vw,88px);align-items:center;align-content:center}
+  .inner::before,.fillgap{display:none}
+  .copy{display:flex;flex-direction:column;gap:clamp(14px,1.4vw,22px);grid-column:1}
+  .v{grid-column:2;grid-row:1;zoom:1.25;max-width:460px;width:100%;justify-self:center}
+  h1{font-size:clamp(48px,4.4vw,78px)}h2{font-size:clamp(40px,3.6vw,64px)}
+  .body,.sub{font-size:clamp(17px,1.3vw,22px)}
+  .eyebrow{font-size:clamp(10.5px,.8vw,13px)}
+  .concept{font-size:clamp(10px,.75vw,12px)}
+  .disc{font-size:clamp(10.5px,.8vw,13px);text-align:left}
+  .sheet{max-width:560px;bottom:50%;border-radius:28px;border-bottom:1px solid var(--line);transform:translate(-50%,calc(50% + 100vh))}
+  .sheet.open{transform:translate(-50%,50%)}
+  .nudge{display:none}
+  .navbtn{display:grid;position:fixed;z-index:6;left:28px;width:48px;height:48px;border-radius:50%;place-items:center;background:rgba(255,255,255,.18);border:1px solid var(--line);font-size:18px}
+  .navbtn.up{bottom:92px}.navbtn.dn{bottom:34px}
+}
+@media (min-width:1440px){.v{zoom:1.38}}
+@media (min-width:1800px){.v{zoom:1.6}}
+@media (min-width:1280px){
+  .slide{padding-right:290px}
+  .cnt button{display:none}
+  .rail{display:block;position:fixed;z-index:6;right:28px;top:50%;transform:translateY(-50%);width:250px}
+  .rail .glass{padding:16px 18px}
+  .rail .glass+.glass{margin-top:12px}
+  .rail .toclist li button{font-size:13px;padding:7px 0}
+  .rail .cps{margin-top:10px}
+  .rail .cp{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+/* v2 additions */
+.av{background-size:cover;background-position:center;overflow:hidden}
+.av.ph{color:transparent;text-shadow:none}
+.note{padding:13px 16px}
+.note .lbl{color:var(--ink2)}
+.note p{font-size:13.5px;line-height:1.4;margin-top:4px;color:var(--ink)}
+.note p b{color:var(--deep)}
+.tk.ndx{background:var(--hl);color:var(--ink)}
+.ipo .f span{display:block;line-height:1.3;margin-top:2px}
+/* v3 additions */
+.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g6 .glass{padding:12px 10px 11px;display:flex;flex-direction:column;gap:5px}
+.g6 svg{width:24px;height:24px;filter:drop-shadow(0 0 8px rgba(255,201,163,.35))}
+.g6 b{font-size:13px;line-height:1.15}
+.g6 span{font-size:10.5px;line-height:1.3;color:var(--muted)}
+.g6 .lbl{font-size:8.5px}
+.chk{font-family:var(--mono);font-size:10px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap;text-shadow:none}
+.chk.ok{background:#fff;color:var(--deep)}
+.chk.wait{background:rgba(255,201,163,.22);border:1px solid rgba(255,201,163,.7);color:var(--hl)}
+.how{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:center;padding:14px 12px;gap:2px;text-align:center}
+.how div b{display:block;font-size:22px;line-height:1}
+.how div span{display:block;font-size:10.5px;line-height:1.3;color:var(--muted);margin-top:5px}
+.how i{font-style:normal;font-family:var(--mono);color:var(--hl);font-size:14px}
+.person{display:flex;align-items:center;gap:12px;padding:13px 16px}
+.person .av{width:44px;height:44px;font-size:15px;flex:none}
+.person b{display:block;font-size:14px}
+.person small{display:block;font-size:11.5px;line-height:1.35;color:var(--ink2);margin-top:2px}
+.tlr .date.chip{background:var(--hl);color:var(--ink)}
+
+/* v4 additions */
+.bmap{padding:14px 14px 12px;display:flex;flex-direction:column;gap:9px}
+.legend{display:flex;gap:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:2px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:block}
+.legend i.sx,.b.sx{background:#fff;color:var(--deep);border-color:#fff}
+.legend i.ts,.b.ts{background:var(--hl);color:var(--ink);border-color:var(--hl)}
+.legend i.both,.b.both{background:linear-gradient(90deg,#fff 50%,var(--hl) 50%);color:var(--ink);border-color:#fff}
+.brow{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:start;padding-top:8px;border-top:1px solid rgba(255,255,255,.22)}
+.brow .lbl{font-size:8.5px;padding-top:6px;line-height:1.3}
+.b{font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px;border:1px solid;white-space:nowrap;text-shadow:none}
+.own{display:inline-block;font-style:normal;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;text-shadow:none;vertical-align:middle;margin-left:4px}
+.own.sx{background:#fff;color:var(--deep)}
+.own.ts{background:var(--hl);color:var(--ink)}
+.eyebrow .own{margin-left:2px;opacity:1}
+
+.av.ph{background-size:cover!important;background-position:center!important}
+.br2 span small,.splitw .row small,.mdl .kv span{font-family:var(--sans)!important;letter-spacing:0}
+/* v5: Tesla red, no italics, no all-caps labels */
+:root{--tred:#E8424A}
+.legend i.ts,.b.ts{background:var(--tred);color:#fff;border-color:var(--tred)}
+.legend i.both,.b.both{background:linear-gradient(90deg,#fff 50%,var(--tred) 50%);color:var(--ink);border-color:#fff}
+.b.both{background:linear-gradient(90deg,#fff 0 55%,#FFD9DB 55%)}
+.own.ts{background:var(--tred);color:#fff}
+*,*::before,*::after{font-style:normal!important}
+h1 em,h2 em,.sheet h3 em{font-weight:inherit}
+.eyebrow,.lbl,.gh,.concept,.tlr .date,.legend,.nudge,.dd,.cnt,.mhint,.own,.sheet .k,.quote span,.chk,.nextm,.sum .lbl,.ipo .lbl,.note .lbl,.brow .lbl,.co .lbl,.toclist li button span{text-transform:none!important;letter-spacing:0!important;font-family:var(--sans)!important}
+.eyebrow{font-size:12.5px;font-weight:600}
+.lbl,.brow .lbl{font-size:11px;font-weight:600}
+.gh{font-size:10.5px;font-weight:600}
+.concept{font-size:12px;font-weight:600}
+.tlr .date{font-size:11px}
+.legend{font-size:11px;font-weight:600}
+.dd{font-size:12px;font-weight:600}
+.cnt span{font-size:11.5px}
+.nudge{font-size:11px}
+.own{font-size:10.5px}
+.sheet .k{font-size:12px;font-weight:600}
+.quote span{font-size:12px;font-weight:600}
+.quote span::before{content:""}
+.chk{font-size:11px}
+.brow{grid-template-columns:84px 1fr}
+@media (min-width:1020px){.eyebrow{font-size:clamp(12.5px,.9vw,15px)}.concept{font-size:clamp(12px,.85vw,14px)}}
+
+/* v6 */
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:11px;color:var(--muted)}
+.key span{display:flex;align-items:center;gap:5px}
+.key i{width:9px;height:9px;border-radius:3px;display:block}
+.key .s1{background:#fff}.key .s2{background:#C9D4FF}.key .s3{background:#8EA2E8}.key .t1{background:var(--tred)}.key .t2{background:#F28B90}.key .t3{background:#F9C3C6}
+.seg{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.4)}
+.seg i{font-style:normal;display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;width:0;transition:width 1.2s var(--ease) .25s;text-shadow:none}
+.on .seg i{width:var(--w)}
+.seg .s1{background:#fff;color:var(--deep)}.seg .s2{background:#C9D4FF;color:var(--deep)}.seg .s3{background:#8EA2E8;color:var(--deep)}
+.seg .t1{background:var(--tred);color:#fff}.seg .t2{background:#F28B90;color:var(--ink)}.seg .t3{background:#F9C3C6;color:var(--ink)}
+.bets{padding:6px 16px}
+.bets>div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:9px 0;align-items:baseline}
+.bets>div+div{border-top:1px solid rgba(11,22,64,.12)}
+.bets .lbl{color:var(--ink2)}
+.bets p{font-size:13px;line-height:1.38;color:var(--ink)}
+.bets p b{color:var(--deep)}
+.co .lbl{display:flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="stars"></div>
+<div class="grain"></div>
+<div class="chrome">
+  <div class="bars" id="bars"></div>
+  <div class="brand"><div class="dd"><b>DD</b>Rabbit hole · Elon Inc.</div><div class="cnt"><span id="count">01 / 11</span><button id="tocBtn" aria-label="Contents">⋯</button></div></div>
+</div>
+<div class="nudge" id="nudge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg><span id="nudgeT">Tap or swipe up</span></div>
+<button class="navbtn up" id="navUp" aria-label="Previous">↑</button>
+<button class="navbtn dn" id="navDn" aria-label="Next">↓</button>
+
+<aside class="rail">
+  <div class="glass"><div class="lbl">In this story</div><ol class="toclist" id="railToc"></ol></div>
+  <div class="glass"><div class="lbl">Listed companies · Nasdaq</div>
+    <div class="cps"><span class="cp">SPCX · SpaceX</span><span class="cp">TSLA · Tesla</span></div></div>
+</aside>
+
+<main class="deck" id="deck">
+
+<!-- 1 HOOK -->
+<section class="slide" data-t="The $3.5tn megafirm">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">SpaceX × Tesla · Decoded</div>
+   <h1 class="rv">Musk wants to turn his two biggest companies into <em>one $3.5tn megafirm.</em></h1>
+   <p class="body rv">SpaceX and Tesla are in talks to merge. It would be <b>about four times bigger than any takeover before it</b>, and it would put rockets, Starlink, Grok, cars and robots under one roof.</p>
+   <i class="fillgap"></i>
+  </div>
+  <div class="v rv">
+   <div class="duo">
+    <div class="glass co st"><span class="lbl">SpaceX <span class="own sx">SPCX</span></span><b>$1.95tn</b><span class="s">Rockets, Starlink internet and AI</span></div>
+    <div class="glass co st"><span class="lbl">Tesla <span class="own ts">TSLA</span></span><b>$1.48tn</b><span class="s">Cars, batteries, robots and robotaxis</span></div>
+   </div>
+   <div class="glass viz br2 st">
+    <div class="lbl">Value of the company being bought</div>
+    <div><span>Tesla, by SpaceX <small>2026, proposed</small></span><div class="bar me"><i style="--w:100%"></i><em>~$1.5tn</em></div></div>
+    <div><span>Mannesmann, by Vodafone <small>2000, the record in today's $</small></span><div class="bar lo"><i style="--w:24%"></i><em>~$350bn</em></div></div>
+   </div>
+   <div class="fine">Values at 20 Oct close. SpaceX as buyer is reported, not confirmed. Source: Axios, Reuters, FT</div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 MAP -->
+<section class="slide" data-t="Everything the megafirm would do">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">01 · The business map</div>
+   <h2 class="rv">One company, <em>from rockets to robots.</em></h2>
+   <p class="body rv">Here's everything the merged company would make. <b>White is SpaceX, red is Tesla</b>, and the two already overlap on chips and data centres.</p>
+   <i class="fillgap"></i>
+  </div>
+  <div class="v rv">
+   <div class="glass bmap st">
+    <div class="legend"><span><i class="sx"></i>SpaceX</span><span><i class="ts"></i>Tesla</span><span><i class="both"></i>Both</span></div>
+    <div class="brow"><div class="lbl">Space</div><div class="cps"><span class="b sx">Falcon 9 rockets</span><span class="b sx">Starship</span><span class="b sx">Dragon capsule</span></div></div>
+    <div class="brow"><div class="lbl">Internet</div><div class="cps"><span class="b sx">Starlink home internet</span><span class="b sx">Starlink on phones</span></div></div>
+    <div class="brow"><div class="lbl">AI &amp; apps</div><div class="cps"><span class="b sx">Grok</span><span class="b sx">X</span><span class="b sx">Cursor</span><span class="b ts">Self-driving software</span></div></div>
+    <div class="brow"><div class="lbl">Chips &amp; compute</div><div class="cps"><span class="b both">AI chips</span><span class="b both">Data centres</span></div></div>
+    <div class="brow"><div class="lbl">Getting around</div><div class="cps"><span class="b ts">Electric cars</span><span class="b ts">Cybertruck</span><span class="b ts">Semi trucks</span><span class="b ts">Robotaxis</span></div></div>
+    <div class="brow"><div class="lbl">Robots</div><div class="cps"><span class="b ts">Optimus</span></div></div>
+    <div class="brow"><div class="lbl">Energy</div><div class="cps"><span class="b ts">Home batteries</span><span class="b ts">Grid batteries</span><span class="b ts">Solar</span><span class="b ts">Superchargers</span></div></div>
+   </div>
+   <div class="fine">Source: company filings, Financial Times</div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 HOW THEY MAKE MONEY -->
+<section class="slide" data-t="How they make money">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">02 · How they make money</div>
+   <h2 class="rv">Where the money <em>actually comes from.</em></h2>
+   <p class="body rv">SpaceX's biggest seller is now AI, but <b>almost all its profit comes from Starlink</b>. Tesla is still mostly a car company, and its fastest-growing piece is services like charging and insurance.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="opprofit"><i></i>Revenue vs profit?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass splitw st">
+    <div class="lbl">Revenue, July to September 2026</div>
+    <div><div class="row"><span>SpaceX</span><small>$14.6bn, up 161%</small></div>
+     <div class="seg"><i class="s1" style="--w:52%">AI</i><i class="s2" style="--w:36%">Starlink</i><i class="s3" style="--w:12%"></i></div><div class="key"><span><i class="s1"></i>AI $7.6bn</span><span><i class="s2"></i>Starlink $5.2bn</span><span><i class="s3"></i>Rockets $1.8bn</span></div></div>
+    <div><div class="row"><span>Tesla</span><small>$28.1bn, flat</small></div>
+     <div class="seg"><i class="t1" style="--w:73%">Cars</i><i class="t2" style="--w:16%"></i><i class="t3" style="--w:11%"></i></div><div class="key"><span><i class="t1"></i>Cars $20.6bn</span><span><i class="t2"></i>Services $4.6bn</span><span><i class="t3"></i>Energy $2.9bn</span></div></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">Hidden truth</div><p>Starlink made <b>$2.4bn of operating profit</b> last quarter. AI made $0.4bn, and rockets lost money because Starship testing is so expensive.</p></div>
+   <div class="fine">Tesla services up 33%, energy down 16%. Source: SpaceX and Tesla Q3 2026 results, CNBC</div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 VALUE GAP -->
+<section class="slide" data-t="Why investors value them differently">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">03 · The value gap</div>
+   <h2 class="rv">Half the sales, <em>more of the value.</em></h2>
+   <p class="body rv">SpaceX made about half of Tesla's revenue last quarter, yet investors pay <b>about 4 times more</b> for each dollar of its sales. They're paying for how fast it's growing, not for what it earns today.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="pts"><i></i>What's price-to-sales?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass gt" style="--c:1fr 96px 96px">
+    <div class="gh"><span>July to Sept 2026</span><span class="r">SpaceX</span><span class="r">Tesla</span></div>
+    <div class="gr st"><div><b>Revenue</b><small>vs a year ago</small></div><div class="n r">$14.6bn<u>+161%</u></div><div class="n r">$28.1bn<u>flat</u></div></div>
+    <div class="gr st"><div><b>Operating profit</b><small>from the business itself</small></div><div class="n r">$2.8bn<u>from a loss</u></div><div class="n r">$0.7bn<u>−56%</u></div></div>
+    <div class="gr st"><div><b>Cars delivered</b><small>Tesla's core business</small></div><div class="n r">–</div><div class="n r">486,532<u>−2%</u></div></div>
+    <div class="gr hl st"><div><b>Price per $1 of sales</b><small>last 12 months</small></div><div class="n r">~60x</div><div class="n r">~15x</div></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">Why it matters</div><p>That gap is the whole negotiation. <b>The more SpaceX is worth per dollar, the less of the new company Tesla's owners get.</b></p></div>
+   <div class="fine">Ratios are DD maths at 20 Oct values. Source: company Q3 results, Reuters, Electrek</div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 HOW IT CONNECTS -->
+<section class="slide" data-t="How it all connects">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">04 · The big idea</div>
+   <h2 class="rv">One AI brain, <em>lots of bodies.</em></h2>
+   <p class="body rv">Musk's pitch is that all of this is one machine. <b>SpaceX has the brain and the network, Tesla builds the bodies</b>, and the next four cards take each piece in turn.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="synergy"><i></i>What's a synergy?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass tline st">
+    <div class="lbl">How the pieces fit</div>
+    <div class="tlr"><i></i><span class="date">Brain</span><b>AI and data centres <em class="own sx">SpaceX</em></b><p>Thinks, learns and powers the chatbot. Card 6.</p></div>
+    <div class="tlr"><i class="hot"></i><span class="date chip">Bodies</span><b>Robots and robotaxis <em class="own ts">Tesla</em></b><p>Machines that use the brain to see and move. Cards 7 and 8.</p></div>
+    <div class="tlr"><i></i><span class="date">Network</span><b>Starlink <em class="own sx">SpaceX</em></b><p>Keeps everything online, and pays the bills. Card 9.</p></div>
+    <div class="tlr"><i></i><span class="date">Launch</span><b>Rockets <em class="own sx">SpaceX</em></b><p>Put the network in the sky in the first place.</p></div>
+   </div>
+   <div class="glass white note st"><div class="lbl">Why that's a big deal</div><p>Today Tesla has to <b>do deals with SpaceX to get AI</b>. It put $2bn into Musk's AI company. Merged, the brain and the bodies sit under one roof.</p></div>
+   <div class="fine">Source: SpaceX filings, Electrek, Financial Times</div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 BRAIN -->
+<section class="slide" data-t="The brain: AI and Grok">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">05 · The brain <span class="own sx">SpaceX</span></div>
+   <h2 class="rv">SpaceX's biggest business <em>is now AI.</em></h2>
+   <p class="body rv">It owns Grok, the chatbot inside X, and India sends Grok the most traffic after the US. Most of the AI money, though, comes from <b>renting its giant computers to other AI companies.</b></p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="cloud"><i></i>What's an AI cloud?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="n3">
+    <div class="glass st"><b>$7.6bn</b><span>AI sales last quarter, up 9 times in a year</span></div>
+    <div class="glass st"><b>117m</b><span>people using Grok every month</span></div>
+    <div class="glass st"><b>#2</b><span>India's rank for Grok traffic</span></div>
+   </div>
+   <div class="glass white bets st">
+    <div><span class="lbl">Merger link</span><p>Tesla's cars and robots need a brain trained on computers like these.</p></div>
+    <div><span class="lbl">The bet</span><p>AI demand keeps growing and SpaceX keeps renting out every chip.</p></div>
+    <div><span class="lbl">The risk</span><p>It spent <b>$16.4bn on AI kit in one quarter</b>, more than twice its AI sales.</p></div>
+   </div>
+   <div class="fine">Grok users: SpaceX IPO filing, March 2026. Traffic: Similarweb, Jan 2026. Source: SpaceX Q3 results, CNBC</div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 ROBOTS -->
+<section class="slide" data-t="Body 1: the robot">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">06 · Body 1 <span class="own ts">Tesla</span></div>
+   <h2 class="rv">Musk says robots will be <em>80% of Tesla's value.</em></h2>
+   <p class="body rv">Tesla has started building Optimus, a humanoid robot, and plans to ship it to other companies in 2027. <b>It has no customers or price yet</b>, but this one product is a big part of why Tesla is valued like a tech company.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="robot"><i></i>Can it really do chores?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="n3">
+    <div class="glass st"><b>2027</b><span>first sales to outside companies</span></div>
+    <div class="glass st"><b>$20–30k</b><span>Musk's target price per robot</span></div>
+    <div class="glass st"><b>1m</b><span>robots a year by 2030, Musk's goal</span></div>
+   </div>
+   <div class="glass person st"><span class="av t" data-img="data:image/jpeg;base64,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">AE</span><div><b>Ashok Elluswamy</b><small style="color:var(--muted)">Tesla's first Autopilot hire, now running Optimus, so the robot shares its brain with Tesla's cars.</small></div></div>
+   <div class="glass white bets st">
+    <div><span class="lbl">The bet</span><p>Robots take on factory and warehouse work, then chores at home.</p></div>
+    <div><span class="lbl">The risk</span><p>Hands are hard to build, and <b>Musk's timelines often slip.</b></p></div>
+   </div>
+   <div class="fine">Source: Tesla Q3 2026 update, Axios, Gizmodo</div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 ROBOTAXIS -->
+<section class="slide" data-t="Body 2: the robotaxi">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">07 · Body 2 <span class="own ts">Tesla</span></div>
+   <h2 class="rv">Taxis with <em>nobody in the front seat.</em></h2>
+   <p class="body rv">Tesla runs driverless rides in eight US cities. In Austin, over 300 Cybercabs, which have <b>no steering wheel and no pedals</b>, now carry passengers. Every ride Tesla runs itself, it keeps the whole fare instead of selling a car once.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="unsup"><i></i>What does "unsupervised" mean?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="n3">
+    <div class="glass st"><b>8</b><span>US cities with driverless Tesla rides</span></div>
+    <div class="glass st"><b>300+</b><span>Cybercabs in Austin alone</span></div>
+    <div class="glass st"><b>~500k</b><span>weekly rides at rival Waymo</span></div>
+   </div>
+   <div class="glass white bets st">
+    <div><span class="lbl">Merger link</span><p>Every robotaxi needs AI to drive and a connection to stay online. SpaceX makes both.</p></div>
+    <div><span class="lbl">The bet</span><p>Tesla's millions of cars on the road give it more driving data than anyone.</p></div>
+    <div><span class="lbl">The risk</span><p><b>Google's Waymo is far ahead</b>, and one bad crash can bring in new rules.</p></div>
+   </div>
+   <div class="fine">Waymo rides: early 2026. Source: Tesla, Teslarati, TechCrunch, Electrek</div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 NETWORK -->
+<section class="slide" data-t="The network: Starlink">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">08 · The network <span class="own sx">SpaceX</span></div>
+   <h2 class="rv">Starlink is <em>the cash machine.</em></h2>
+   <p class="body rv">Thousands of satellites beam internet to homes, planes, ships and, more and more, ordinary phones. In Ukraine, phones text through Starlink when Russian strikes knock out the towers. <b>In India, it's still waiting to switch on.</b></p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="leo"><i></i>How does satellite internet work?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="n3">
+    <div class="glass st"><b>13.6m</b><span>home customers worldwide</span></div>
+    <div class="glass st"><b>+69%</b><span>Starlink revenue growth in a year</span></div>
+    <div class="glass st"><b>3,800+</b><span>aircraft fitted with Starlink</span></div>
+   </div>
+   <div class="glass gt st" style="--c:1fr auto">
+    <div class="gh"><span>Starlink in India</span><span class="r">Status</span></div>
+    <div class="gr"><div><b>Licence and ground stations</b><small>20+ built, price listed</small></div><span class="chk ok">Done</span></div>
+    <div class="gr"><div><b>Security clearance and spectrum</b><small>early-2027 launch expected</small></div><span class="chk wait">Waiting</span></div>
+   </div>
+   <div class="glass white bets st">
+    <div><span class="lbl">The bet</span><p>New satellites from 2027 bring <b>full broadband straight to phones</b>.</p></div>
+    <div><span class="lbl">The risk</span><p>Every country needs its own approvals, and rivals like Amazon are launching too.</p></div>
+   </div>
+   <div class="fine">Source: SpaceX Q3 results, Kyiv Post, Deccan Chronicle, Starlink</div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 THE DEAL -->
+<section class="slide" data-t="What has to happen">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">09 · The deal</div>
+   <h2 class="rv">Agreeing a price <em>is only the start.</em></h2>
+   <p class="body rv">Musk runs both companies, so independent directors are setting the terms without him. Then <b>more than half of all Tesla shares must vote yes</b>, and regulators in four big markets get a say.</p>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="ratio"><i></i>What's an exchange ratio?<span class="q">?</span></button></div>
+  </div>
+  <div class="v rv">
+   <div class="glass tline st">
+    <div class="lbl">The road to one company</div>
+    <div class="tlr"><i class="hot"></i><span class="date chip">By 31 Dec</span><b>Agree the swap rate</b><p>How many SpaceX shares each Tesla share turns into.</p></div>
+    <div class="tlr"><i></i><span class="date">Then</span><b>Tesla shareholders vote</b><p>Over half of all shares must say yes, and no-shows count as no.</p></div>
+    <div class="tlr"><i></i><span class="date">2027</span><b>Regulators sign off</b><p>The US, China, the EU and the UK, with Tesla China likely kept separate.</p></div>
+   </div>
+   <div class="glass white bets st">
+    <div><span class="lbl">The bull case</span><p>One company builds the brain, the bodies and the network, and stops paying twice for chips.</p></div>
+    <div><span class="lbl">The bear case</span><p>Tesla owners swap a car business for a share of <b>a hugely expensive AI bet</b>.</p></div>
+   </div>
+   <div class="fine">Source: Financial Times, Bloomberg, Axios</div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 TAKE -->
+<section class="slide" data-t="The DD take">
+ <div class="inner">
+  <div class="copy">
+   <div class="eyebrow rv">10 · DD take</div>
+   <h2 class="rv">You may never own a share. <em>You'll probably use what it makes.</em></h2>
+   <i class="fillgap"></i>
+   <div class="foot rv"><button class="concept" data-s="lrs"><i></i>What's LRS?<span class="q">?</span></button></div>
+   <div class="end rv"><button id="restart">Start again ↺</button></div>
+   <p class="disc rv">Education, not advice. DD maths are our own estimates. Sources: Financial Times, Axios, Reuters, Bloomberg, CNBC, TechCrunch, Electrek, Kyiv Post, Starlink, SpaceX and Tesla Q3 2026 results and filings.</p>
+  </div>
+  <div class="v rv">
+   <div class="glass quote st"><p>Starlink pays the bills, AI is the growth story and robots are the dream. Musk wants <em>all of it under one roof</em>, and Tesla's shareholders get the final say on whether that's a fair trade.</p><span>Daily Dividend</span></div>
+   <div class="glass white ipo st"><div class="lbl">Want to buy in from India?</div><p>Three things catch <em>Indian investors</em> out.</p>
+    <div class="f"><div><b>$250k</b><span>LRS limit a year</span></div><div><b>20% TCS</b><span>on remittances above ₹10 lakh a year</span></div><div><b>Swap tax?</b><span>May count as a sale in India. Ask a CA</span></div></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="k" id="sk"></div><div id="sb"></div><button class="close">Got it</button></div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck'),slides=[...document.querySelectorAll('.slide')],bars=document.getElementById('bars'),count=document.getElementById('count');
+  slides.forEach(()=>bars.appendChild(document.createElement('i')));const segs=[...bars.children];let cur=0;
+  slides.forEach(s=>s.querySelectorAll('.st').forEach((e,i)=>e.style.transitionDelay=(.12+i*.07)+'s'));
+  const tocHTML=slides.map((s,i)=>`<li><button data-go="${i}"><span>${String(i+1).padStart(2,'0')}</span>${s.dataset.t}</button></li>`).join('');
+  document.getElementById('railToc').innerHTML=tocHTML;
+  function mark(){document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',+b.dataset.go===cur))}
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=slides.indexOf(e.target);e.target.classList.add('on');
+    segs.forEach((g,i)=>g.classList.toggle('done',i<=cur));count.textContent=String(cur+1).padStart(2,'0')+' / '+slides.length;
+    document.getElementById('nudge').classList.toggle('hide',cur===slides.length-1);document.getElementById('nudgeT').textContent=cur===0?'Tap or swipe up':'Next';mark()}})},{root:deck,threshold:.55});
+  slides.forEach(s=>io.observe(s));
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({top:i*deck.clientHeight,behavior:'smooth'})}
+  window.__go=i=>{deck.style.scrollBehavior='auto';deck.scrollTop=i*deck.clientHeight};
+  deck.addEventListener('click',e=>{if(e.target.closest('button,a,.sheet,.gt'))return;if(getSelection&&String(getSelection()).length)return;
+    if(window.innerWidth>=1020)return;const x=e.clientX/window.innerWidth;go(x<0.3?cur-1:cur+1)});
+  document.getElementById('navUp').onclick=()=>go(cur-1);document.getElementById('navDn').onclick=()=>go(cur+1);
+  document.getElementById('restart').onclick=()=>go(0);
+  document.addEventListener('keydown',e=>{if(document.querySelector('.sheet.open')){if(e.key==='Escape')close();return}
+    if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+    if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){close();go(+g.dataset.go)}});
+  // photo bubbles: load img/<name>.jpg if present, else keep initials
+  document.querySelectorAll('.av[data-img]').forEach(a=>{const im=new Image();im.onload=()=>{a.style.backgroundImage=`url("${a.dataset.img}")`;a.classList.add('ph')};im.src=a.dataset.img});
+  const S={
+   toc:{k:'In this story',h:'<ol class="toclist">'+tocHTML+'</ol>'},
+   synergy:{k:'04 · The big idea',h:`<h3>What's a <em>synergy?</em></h3><p>A synergy is when two businesses are worth more together than apart, either because they stop paying twice for the same thing or because each makes the other's products better.</p><p>The cost side here is simple. Tesla and SpaceX are both spending billions on AI models, custom chips and data centres, and one company would only need one of each.</p><p>The product side is Musk's bigger pitch. A robot or robotaxi needs an AI brain and a constant internet connection, and the merged company would make the robot, the brain and the satellite network.</p><p><b>The catch:</b> promised synergies often turn out smaller than the slide deck said. Tesla's board will have to show its shareholders real numbers.</p>`},
+   leo:{k:'08 · The network',h:`<h3>How does <em>satellite internet</em> work?</h3><p>Starlink uses thousands of small satellites in <b>low Earth orbit</b>, much closer to the ground than old satellite internet, so the signal is fast enough for video calls. A small dish talks to whichever satellite is overhead, which passes your data to a ground station linked to the normal internet.</p><p><b>Phones, too:</b> some Starlink satellites work like a mobile tower in the sky, so ordinary 4G phones can connect with no dish. In Ukraine, where Russian strikes on the power grid keep knocking out towers, the Kyivstar network uses it so people can still get air-raid alerts and text for help.</p><p><b>In India:</b> Starlink has its licence, a listed price and more than 20 ground stations built, but it's still waiting on government security clearance and spectrum before it can switch on. An early-2027 launch is expected.</p>`},
+   robot:{k:'06 · Body 1',h:`<h3>Can it <em>really do chores?</em></h3><p>Not yet, honestly. A <b>humanoid robot</b> is built in a human shape so it can work in spaces made for people, like factories, warehouses and eventually homes.</p><p>Tesla says the first production-quality Optimus robots are now coming off its line in Fremont, California. It hasn't shared how many it makes, a price or a customer. Musk expects outside companies to get them in 2027, and the hands have been one of the hardest parts to build.</p><p><b>Why investors care:</b> Musk has said about 80% of Tesla's value will one day come from Optimus. If he's right, it's the biggest product Tesla ever makes. If he's wrong, a lot of Tesla's share price is resting on a promise.</p><p>Ashok Elluswamy was the first person Tesla hired for its Autopilot team, and he now leads Optimus too, so the robot is meant to share its brain with Tesla's self-driving cars.</p>`},
+   unsup:{k:'07 · Body 2',h:`<h3>What does <em>"unsupervised"</em> mean?</h3><p>It means there's no human in the car watching the road or ready to grab the wheel. The software drives on its own inside a mapped zone.</p><p>Tesla started its robotaxi service in Austin in 2025 and has been adding cities, mostly in Texas and Florida. The Cybercab is its purpose-built robotaxi, with two seats and no steering wheel or pedals.</p><p>It isn't the only one. Google's Waymo was already doing around 500,000 rides a week in early 2026, so Tesla is racing to catch up, not leading.</p>`},
+   cloud:{k:'05 · The brain',h:`<h3>What's an <em>AI cloud?</em></h3><p>Training and running AI needs enormous rooms full of chips, called data centres. Most AI companies rent this computing power instead of building their own, the way you'd rent a flat instead of building a house.</p><p>SpaceX owns some of the biggest data centres in the world through xAI, and rents space on them to other AI developers, including Anthropic and Google. That's where most of its AI revenue comes from, more than from Grok itself.</p><p>It's expensive, though. SpaceX spent about $16bn on AI equipment in a single quarter, which is why Starlink's steady profits matter so much.</p>`},
+   opprofit:{k:'02 · How they make money',h:`<h3>Revenue vs <em>profit</em></h3><p><b>Revenue</b> is all the money customers pay a company. <b>Operating profit</b> is what's left after paying for staff, factories, research and running costs, before interest, one-offs and tax.</p><p>A business can sell a lot and still earn very little. SpaceX's AI arm brought in $7.6bn last quarter but kept only $0.4bn as operating profit, while Starlink turned $5.2bn of sales into $2.4bn.</p><p>Rockets, the business SpaceX is famous for, lost $7mn last quarter, because it's pouring money into testing Starship.</p><p>At Tesla, car sales fell 3% while services such as charging, insurance and parts grew 33%, and spending on AI and robots pushed operating profit down 56%.</p>`},
+   pts:{k:'03 · The value gap',h:`<h3>What's <em>price-to-sales?</em></h3><p>It's a company's total market value divided by its sales over the last year. It tells you how many dollars investors are paying for every dollar the company sells.</p><p>SpaceX is worth about $1.95tn on roughly $32bn of yearly sales, about 60 times. Tesla is worth about $1.48tn on roughly $100bn, about 15 times.</p><p>A high number usually means investors expect fast growth. SpaceX's revenue grew 161% last year, while Tesla's was flat, so investors are paying much more for SpaceX's future.</p><p>That's why this merger is a fight: if the swap is based on these prices, SpaceX's owners end up with most of the new company.</p>`},
+   ratio:{k:'09 · The deal',h:`<h3>What's an <em>exchange ratio?</em></h3><p>In an all-stock deal, Tesla owners don't get cash. They get a fixed number of SpaceX shares for each Tesla share, and that number is the exchange ratio.</p><p>At 20 October values, the split would be roughly 57% SpaceX owners and 43% Tesla owners, and each 1-point shift moves about $35bn between them. Tesla fans will argue for a premium, and SpaceX owners will point to its faster growth.</p><p><b>The vote:</b> Musk's super-voting shares give him about 84% of SpaceX's votes but only about a fifth at Tesla, so the deal needs more than half of all Tesla shares to say yes. A share that doesn't vote counts as a no. Because Musk is on both sides, independent directors on each board are negotiating, and Musk isn't allowed in the room.</p>`},
+   lrs:{k:'10 · DD take',h:`<h3>What's <em>LRS?</em></h3><p>The <b>Liberalised Remittance Scheme</b> is the RBI's rule for how much money an Indian resident can send abroad, including to buy US shares. The limit is $250,000 a year.</p><p><b>TCS:</b> once your foreign remittances cross ₹10 lakh in a financial year, your bank collects 20% of the extra amount upfront. It isn't an extra tax; you can adjust it against your income tax or claim it back.</p><p><b>The vote:</b> Musk's super-voting shares give him about 84% of SpaceX's votes, but only about a fifth at Tesla. So the deal needs more than half of all Tesla shares to say yes, and a share that doesn't vote counts as a no.</p><p><b>Can you vote?</b> Many Indian apps hold US shares for you through a partner broker, and fractional shares often carry no vote. If you own Tesla, check whether your app passes votes on.</p><p><b>The swap:</b> India's tax break for share swaps in mergers is written for mergers into Indian companies. If your Tesla shares get swapped for SpaceX shares, the tax department may treat it as a sale. Ask a CA before the deal closes, and remember to report foreign shares in your tax return.</p>`}
+  };
+  const scrim=document.getElementById('scrim'),sheet=document.getElementById('sheet');
+  function close(){sheet.classList.remove('open');scrim.classList.remove('open')}
+  function open(id){const s=S[id];document.getElementById('sk').textContent=s.k;document.getElementById('sb').innerHTML=s.h;mark();sheet.scrollTop=0;sheet.classList.add('open');scrim.classList.add('open')}
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>open(b.dataset.s));
+  document.getElementById('tocBtn').onclick=()=>open('toc');
+  scrim.onclick=close;sheet.querySelector('.close').onclick=close;
+  let y0=null;sheet.addEventListener('touchstart',e=>{if(sheet.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});sheet.addEventListener('touchmove',e=>{if(y0!==null&&e.touches[0].clientY-y0>70){close();y0=null}},{passive:true});
+  function fit(){slides.forEach(s=>{const inn=s.querySelector('.inner'),v=s.querySelector('.v');if(!v)return;
+    v.style.zoom='';inn.classList.remove('scroll');const base=parseFloat(getComputedStyle(v).zoom)||1;let z=base;
+    while(inn.scrollHeight>inn.clientHeight+1&&z>base*.8){z-=.03*base;v.style.zoom=z}
+    if(inn.scrollHeight>inn.clientHeight+1)inn.classList.add('scroll')})}
+  window.__fit=fit;
+  let ft;window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);fit();
+})();
+</script>
+<script src="/reports/dd-rabbit-paywall.js?v=10"></script>
+</body>
+</html>
