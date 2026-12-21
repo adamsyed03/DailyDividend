@@ -1802,10 +1802,10 @@ app.post('/api/read', requireUser, async (req, res, next) => {
   }
 });
 
-/* Rabbit Holes free tier: every signed-in reader gets the first HALF of ONE
-   rabbit hole per (local) day; beyond that only page 1 of each is readable.
-   Pro readers get everything. The half is enforced by dd-rabbit-paywall.js;
-   freeRead below just means "this slug is today's free read". The free read
+/* Rabbit Holes free tier: every signed-in reader gets ONE full rabbit hole
+   per (local) day; beyond that only page 1 of each is readable. Pro readers
+   get everything. freeRead below means "this slug is today's free read"
+   (the /reports route then sends every page of it). The free read
    is only spent when the reader actually moves past
    page 1 (POST /unlock), so browsing covers costs nothing. Stored per user as
    user.rabbitHoleFreeReads = { 'YYYY-MM-DD': slug } (last 14 days kept). */
@@ -2698,7 +2698,7 @@ app.get('/rabbit-holes/:reportId', (req, res) => {
 /* Rabbit Hole pages are cut on the SERVER, so locked pages never reach the
    browser (not even in "view source"):
      guest (not logged in)          -> page 1
-     signed in, not Pro             -> page 1, or the first half on today's free read
+     signed in, not Pro             -> page 1, or every page of today's free read
      Pro                            -> every page
    Locked <section>s are swapped for an empty placeholder (same tag/classes, so
    the deck keeps its page count and layout), and any pop-up sheet that only a
@@ -2706,9 +2706,6 @@ app.get('/rabbit-holes/:reportId', (req, res) => {
    page script's S.x, see blankScriptSheets) is emptied too.
    dd-rabbit-paywall.js reads window.DD_REPORT_ACCESS and reloads the page once
    the free read is claimed. The reader's local date comes in as ?d=YYYY-MM-DD. */
-function freeHalfPageCount(total) {
-  return Math.min(total, Math.max(2, Math.ceil(total / 2)));
-}
 function elementCloseIndex(html, from, tag) {
   const re = new RegExp(`<${tag}\\b|</${tag}\\s*>`, 'gi');
   re.lastIndex = from;
@@ -2882,7 +2879,7 @@ app.get('/reports/:reportFile', async (req, res, next) => {
     }
     const slug = reportFile.replace(/\.html$/i, '').toLowerCase();
     const access = await reportAccessForRequest(req, res, slug);
-    const allowedFor = total => (access.pro ? total : access.freeRead ? freeHalfPageCount(total) : 1);
+    const allowedFor = total => (access.pro || access.freeRead ? total : 1);
     const out = redactReportHtml(html, allowedFor, access);
     if (out === null) return res.status(404).send('Not found.'); // unknown layout: never send it unredacted
     res.setHeader('Cache-Control', 'private, no-store');

@@ -1,7 +1,7 @@
 /* Rabbit Hole paywall.
    Guests (not logged in, /access answers 401): page 1 only.
-   Free tier: the first HALF of one rabbit hole per day (reader's local date);
-   every other rabbit hole shows page 1 only. Pro members read everything.
+   Free tier: ONE full rabbit hole per day (reader's local date); every other
+   rabbit hole shows page 1 only. Pro members read everything.
    The day's free read is spent the moment a reader moves past page 1 of a
    rabbit hole (POST /api/rabbit-holes/unlock) — opening covers is free.
    Server keeps the record per account, so it holds across devices.
@@ -22,8 +22,6 @@
      .page (sideways pager on phones, stacked on laptops). */
   var pages=Array.prototype.slice.call(deck.querySelectorAll('section'));
   if(pages.length<2)return;
-  /* Pages a free read covers: the first half, rounded up (page 1 included). */
-  var freeHalfPages=Math.min(pages.length,Math.max(2,Math.ceil(pages.length/2)));
 
   var slugMatch=/\/([a-z0-9-]+)\.html$/i.exec(window.location.pathname);
   var slug=slugMatch?slugMatch[1].toLowerCase():'';
@@ -35,7 +33,7 @@
 
   var statusReady=false;
   var subscriptionActive=false;   // Pro member
-  var unlocked=false;             // this is today's free read (first half open)
+  var unlocked=false;             // this is today's free read (every page open)
   var freeAvailable=false;        // today's free read not yet used
   var freeSlug=null;              // which rabbit hole today's free read went on
   var guest=false;                // not logged in: page 1 only
@@ -110,8 +108,7 @@
 
   /* Index of the first page this reader may NOT see. */
   function lockedFrom(){
-    if(subscriptionActive)return pages.length;
-    return unlocked?freeHalfPages:1;
+    return subscriptionActive||unlocked?pages.length:1;
   }
 
   function hasFullAccess(){return subscriptionActive;}
@@ -119,21 +116,20 @@
   /* ---------- The lock card: why this page is locked, and what to do ---------- */
 
   function lockState(){
-    if(subscriptionActive)return 'opening';
+    if(subscriptionActive||unlocked)return 'opening'; // page reloads with every page
     if(!statusReady)return 'checking';
     if(guest)return 'guest';
     if(claiming)return 'opening';
-    if(unlocked)return 'half';
     if(freeAvailable)return 'available';
     return 'used';
   }
   function lockReason(state){
-    return state==='guest'?'guest':state==='half'?'free-half-finished':'free-read-used';
+    return state==='guest'?'guest':'free-read-used';
   }
 
   /* {h, p, primary:[label, action, cls], links:[[label, action, cls]]} */
   function lockCopy(state){
-    var total=pages.length,free=freeHalfPages;
+    var total=pages.length;
     var otherTitle=freeSlug&&freeSlug!==slug?titles[freeSlug]||'':'';
     var proLabel='Go Pro: read every page';
     var membership=inFrame?[['Already Pro? Check my membership','membership','quiet']]:[];
@@ -143,23 +139,15 @@
     if(state==='guest'){
       return {
         h:'Create a free account to keep reading.',
-        p:'You’re reading as a guest, so only the first page is open. With a free account you can read the first half of one Rabbit Hole every day.',
+        p:'You’re reading as a guest, so only the first page is open. With a free account you can read one full Rabbit Hole every day.',
         primary:['Create a free account','signup',''],
         links:[['Already have an account? Log in','login','']]
-      };
-    }
-    if(state==='half'){
-      return {
-        h:'That’s the end of your free half.',
-        p:'Today’s free read opens the first '+free+' of '+total+' pages of one Rabbit Hole. Go Pro to finish this one, and read every page of every Rabbit Hole.',
-        primary:[proLabel,'pro','pro'],
-        links:membership
       };
     }
     if(state==='available'){
       return {
         h:'Read this one free today.',
-        p:'You get one free read a day: the first '+free+' of '+total+' pages of any Rabbit Hole. Use it here, or go Pro to read everything.',
+        p:'You get one free Rabbit Hole a day, all '+total+' pages. Use it here, or go Pro to read everything.',
         primary:['Use today’s free read','claim',''],
         links:[['Go Pro: read every page','pro','']]
       };
@@ -333,7 +321,7 @@
       if(!data){freeAvailable=false;return;}
       applyAccess(data);
       var toastText=unlocked&&data.claimed&&!subscriptionActive
-        ?'Today’s free read: the first '+freeHalfPages+' of '+pages.length+' pages. Your next one unlocks tomorrow.':'';
+        ?'Today’s free read: all '+pages.length+' pages are yours. Your next one unlocks tomorrow.':'';
       if(toastText&&inFrame)window.parent.postMessage({type:'dd:free-read-claimed',slug:slug},window.location.origin);
       if(reloadForMorePages(1,toastText))return 'reloading';
       if(toastText)showToast(toastText);
@@ -372,7 +360,7 @@
   }
 
   /* Called whenever the reader is (trying to get) past what they may read:
-     page 1, or the end of the free half on today's free read. */
+     page 1. */
   function gate(){
     if(!statusReady||hasFullAccess()||claiming)return;
     if(!attemptedBeyondPreview||!lockedPageIsVisible())return;

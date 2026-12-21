@@ -2047,7 +2047,7 @@ html.rabbit-only #screen-library .lib-top{padding-top:12px}
     <div class="rbh-paywall-card">
       <div class="rbh-paywall-k">Daily Dividend Pro</div>
       <div class="rbh-paywall-h">You’ve had today’s free read.</div>
-      <div class="rbh-paywall-p" id="rbhPaywallP">Every day you can read the first half of one Rabbit Hole. On the rest you get the first page. Come back tomorrow for another free one, or go Pro to unlock every page of every Rabbit Hole.</div>
+      <div class="rbh-paywall-p" id="rbhPaywallP">Every day you can read one Rabbit Hole in full. On the rest you get the first page. Come back tomorrow for another free one, or go Pro to unlock every page of every Rabbit Hole.</div>
       <button class="rbh-paywall-cta" type="button" onclick="openRabbitHoleMembership()">Go Pro</button>
       <button class="rbh-paywall-free" id="rbhPaywallFree" type="button" hidden></button>
       <button class="rbh-paywall-back" type="button" onclick="closeRabbitHolePaywall()">Back to the first page</button>
@@ -4024,7 +4024,7 @@ function syncRabbitHoleMembership(){
  const titles={};RH.forEach(r=>{if(r.url)titles[rhSlug(r)]=r.title;});
  frame.contentWindow.postMessage({type:'dd:membership',subscriptionActive:hasProAccess(),guest:IS_GUEST,parentManaged:true,titles},location.origin);
 }
-/* Daily free read: the first half of one rabbit hole per local day for non-Pro readers.
+/* Daily free read: one full rabbit hole per local day for non-Pro readers.
    Source of truth is the server (/api/rabbit-holes/access); this mirror only
    drives the library banner and paywall copy. */
 let rhFreeState=null; // {date, freeSlug, freeAvailable, pro}
@@ -4094,11 +4094,11 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function rhProBannerHtml(){return `<div class="rbh-free pro"><span class="rbh-free-i">✦</span><span><b>You’re Pro.</b> Every page of every Rabbit Hole is unlocked. Read as many as you like.</span></div>`;}
 function rhFreeBannerHtml(){
  if(hasProAccess())return rhProBannerHtml();
- if(IS_GUEST)return `<div class="rbh-free"><span class="rbh-free-i">📖</span><span><b>Read the first page of any rabbit hole.</b> <a href="#" onclick="goToOnboarding();return false">Sign up free</a> to read half of one every day.</span></div>`;
+ if(IS_GUEST)return `<div class="rbh-free"><span class="rbh-free-i">📖</span><span><b>Read the first page of any rabbit hole.</b> <a href="#" onclick="goToOnboarding();return false">Sign up free</a> to read one in full every day.</span></div>`;
  if(!rhFreeState){if(userId)loadRabbitHoleFreeState();return '';}
  if(rhFreeState.pro)return rhProBannerHtml();
  if(rhFreeState.date&&rhFreeState.date!==localReadDateKey()){loadRabbitHoleFreeState();return '';}
- if(rhFreeState.freeAvailable)return `<div class="rbh-free"><span class="rbh-free-i">🎁</span><span><b>1 free read today.</b> Pick any rabbit hole and read the first half. The rest show their first page.</span></div>`;
+ if(rhFreeState.freeAvailable)return `<div class="rbh-free"><span class="rbh-free-i">🎁</span><span><b>1 free read today.</b> Pick any rabbit hole and read all of it. The rest show their first page.</span></div>`;
  const r=rhBySlug(rhFreeState.freeSlug);
  return `<div class="rbh-free used"><span class="rbh-free-i">✓</span><span>Today’s free read${r?`: <b>${r.title}</b>`:' is used'}. Your next one unlocks tomorrow, or go Pro for everything.</span></div>`;
 }
@@ -4115,10 +4115,10 @@ function showRabbitHolePaywall(data){
  if(h)h.textContent=guest?'Sign up free to keep reading.':halfDone?'That’s the free half.':'You’ve had today’s free read.';
  const p=document.getElementById('rbhPaywallP');
  if(p)p.innerHTML=guest
-  ?'Without an account you get the first page. Create a free account to read the first half of one Rabbit Hole every day, or go Pro to read every page.'
+  ?'Without an account you get the first page. Create a free account to read one Rabbit Hole in full every day, or go Pro to read every page.'
   :halfDone
-  ?'Your daily free read covers the first half of one Rabbit Hole. Go Pro to finish this one, and read every page of every Rabbit Hole.'
-  :`Every day you can read the first half of one Rabbit Hole${r?`, and today’s was <b>${r.title}</b>`:''}. On the rest you get the first page. Come back tomorrow for another free one, or go Pro to unlock every page of every Rabbit Hole.`;
+  ?'Your daily free read is one full Rabbit Hole. Go Pro to read every page of every Rabbit Hole.'
+  :`Every day you can read one Rabbit Hole in full${r?`, and today’s was <b>${r.title}</b>`:''}. On the rest you get the first page. Come back tomorrow for another free one, or go Pro to unlock every page of every Rabbit Hole.`;
  const cta=q('.rbh-paywall-cta');
  if(cta){cta.textContent=guest?'Sign up free':'Go Pro';cta.onclick=guest?()=>goToOnboarding(currentRabbitHole):()=>openRabbitHoleMembership();}
  const restore=q('.rbh-paywall-restore');
