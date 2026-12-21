@@ -2825,7 +2825,10 @@ function redactReportHtml(html, allowedFor, access) {
       .filter(Boolean)
       .map(id => `<div id="${id}" hidden></div>`)
       .join('');
-    return `${tag}<div class="inner dd-locked-slide"><div class="dd-locked-ico" aria-hidden="true">&#128274;</div>${stubs}</div>${close}`;
+    // dd-rabbit-paywall.js fills .dd-lock-body with why this page is locked
+    // for this reader, and the matching sign-up / Go Pro buttons.
+    const lockIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>';
+    return `${tag}<div class="inner dd-locked-slide"><div class="dd-lock-card" data-page="${index - 1}"><div class="dd-lock-badge">${lockIcon}</div><div class="dd-lock-body"><div class="dd-lock-k">Page ${index} of ${total} · Locked</div><div class="dd-lock-h">This page is locked.</div></div></div>${stubs}</div>${close}`;
   });
   let out = html.slice(0, deckMatch.index) + deckMatch[1] + body + deckMatch[3] + html.slice(deckMatch.index + deckMatch[0].length);
   for (const id of lockedSheets) {

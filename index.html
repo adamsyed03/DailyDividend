@@ -4020,7 +4020,9 @@ function openRabbitHole(k,routeMode='push'){
 function syncRabbitHoleMembership(){
  const frame=document.getElementById('coOvFrame');
  if(!frame||!frame.contentWindow)return;
- frame.contentWindow.postMessage({type:'dd:membership',subscriptionActive:hasProAccess(),guest:IS_GUEST,parentManaged:true},location.origin);
+ // titles: the lock card names today's free read ("Today's free read went on …").
+ const titles={};RH.forEach(r=>{if(r.url)titles[rhSlug(r)]=r.title;});
+ frame.contentWindow.postMessage({type:'dd:membership',subscriptionActive:hasProAccess(),guest:IS_GUEST,parentManaged:true,titles},location.origin);
 }
 /* Daily free read: the first half of one rabbit hole per local day for non-Pro readers.
    Source of truth is the server (/api/rabbit-holes/access); this mirror only
@@ -4129,7 +4131,22 @@ function showRabbitHolePaywall(data){
   else free.hidden=true;
  }
  const wall=document.getElementById('rbhPaywall');if(wall)wall.classList.add('show');
- trackPostHogEvent('rabbit_hole_paywall_shown',{rabbit_hole_id:currentRabbitHole,free_read_used_on:freeSlug,reason:guest?'guest':halfDone?'free-half-finished':'free-read-used'});
+ if(!(data&&data.noTrack))trackPostHogEvent('rabbit_hole_paywall_shown',{rabbit_hole_id:currentRabbitHole,free_read_used_on:freeSlug,reason:guest?'guest':halfDone?'free-half-finished':'free-read-used'});
+}
+/* Buttons on a locked page's lock card (dd-rabbit-paywall.js). The report runs
+   in a sandboxed iframe that can't leave the app itself, so the app acts. */
+function handleRabbitHoleLockAction(data){
+ const action=data&&data.action;
+ trackPostHogEvent('rabbit_hole_lock_action',{rabbit_hole_id:currentRabbitHole,action,reason:data&&data.reason||null});
+ if(action==='signup'||action==='login'){goToOnboarding(currentRabbitHole);return;}
+ if(action==='pro'){openRabbitHoleMembership();return;}
+ if(action==='membership'){
+  showRabbitHolePaywall({reason:data.reason,freeSlug:data.freeSlug,noTrack:true});
+  const back=document.querySelector('#rbhPaywall .rbh-paywall-back');if(back)back.textContent='Close';
+  const restore=document.querySelector('#rbhPaywall .rbh-paywall-restore');if(restore)checkMembership(restore,'paywall');
+  return;
+ }
+ if(action==='open-free'){const r=rhBySlug(data.freeSlug);if(r)openRabbitHole(r.k,'replace');}
 }
 function closeRabbitHolePaywall(){
  const wall=document.getElementById('rbhPaywall');if(wall)wall.classList.remove('show');
@@ -4159,6 +4176,8 @@ window.addEventListener('message',event=>{
  if(!frame||event.source!==frame.contentWindow||!event.data)return;
  if(event.data.type==='dd:reader-ready')syncRabbitHoleMembership();
  if(event.data.type==='dd:paywall-request')showRabbitHolePaywall(event.data);
+ if(event.data.type==='dd:paywall-seen')trackPostHogEvent('rabbit_hole_paywall_shown',{rabbit_hole_id:currentRabbitHole,free_read_used_on:event.data.freeSlug||null,reason:event.data.reason||null});
+ if(event.data.type==='dd:lock-action')handleRabbitHoleLockAction(event.data);
  if(event.data.type==='dd:free-read-claimed'&&!hasProAccess()){rhFreeState={...(rhFreeState||{}),date:localReadDateKey(),freeSlug:event.data.slug,freeAvailable:false,pro:false};if(libMode==='holes')renderLibActive();}
 });
 function renderLib(){
