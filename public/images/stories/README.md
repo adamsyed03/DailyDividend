@@ -4,6 +4,7 @@ One photo per Rabbit Hole, named after its slug (the `k` / `img` value in the `R
 
 | File | Card |
 |---|---|
+| `svatantra-ipo.jpg` | Svatantra's IPO was flat |
 | `nvidia.jpg` | Nvidia, unravelled (custom name: set in its `img` field) |
 | `lenskart-decoded.jpg` | Lenskart, decoded |
 | `nykaa-decoded.jpg` | Nykaa now runs Nike India's website |
