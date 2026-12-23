@@ -4152,6 +4152,15 @@ function handleRabbitHoleLockAction(data){
  }
  if(action==='open-free'){const r=rhBySlug(data.freeSlug);if(r)openRabbitHole(r.k,'replace');}
 }
+/* The DD logo at the top of a Rabbit Hole goes home (dd-rabbit-paywall.js posts dd:go-home, since the
+   sandboxed frame can't navigate this window). Home = the main page, unfiltered and scrolled to the top. */
+function goHomeFromRabbitHole(){
+ trackPostHogEvent('rabbit_hole_logo_home',{rabbit_hole_id:currentRabbitHole});
+ closeCoOverlay();
+ libRhCat='';
+ if(IS_DESKTOP&&typeof dtGoTo==='function'){if(typeof dtCloseStack==='function')dtCloseStack(true);dtGoTo('today');}
+ else{goTo('today');const sc=document.querySelector('#screen-library .lib-scroll');if(sc)sc.scrollTop=0;}
+}
 function closeRabbitHolePaywall(){
  const wall=document.getElementById('rbhPaywall');if(wall)wall.classList.remove('show');
  const frame=document.getElementById('coOvFrame');
@@ -4182,6 +4191,7 @@ window.addEventListener('message',event=>{
  if(event.data.type==='dd:paywall-request')showRabbitHolePaywall(event.data);
  if(event.data.type==='dd:paywall-seen')trackPostHogEvent('rabbit_hole_paywall_shown',{rabbit_hole_id:currentRabbitHole,free_read_used_on:event.data.freeSlug||null,reason:event.data.reason||null});
  if(event.data.type==='dd:lock-action')handleRabbitHoleLockAction(event.data);
+ if(event.data.type==='dd:go-home')goHomeFromRabbitHole();
  if(event.data.type==='dd:free-read-claimed'&&!hasProAccess()){rhFreeState={...(rhFreeState||{}),date:localReadDateKey(),freeSlug:event.data.slug,freeAvailable:false,pro:false};if(libMode==='holes')renderLibActive();}
 });
 function renderLib(){

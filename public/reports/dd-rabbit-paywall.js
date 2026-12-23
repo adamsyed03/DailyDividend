@@ -13,6 +13,35 @@
    confirmed) it reloads the page so the server sends the newly unlocked pages.
    Inside the app (iframe) the buttons ask index.html to act (dd:lock-action),
    since the sandboxed frame can't navigate the top window itself. */
+
+/* The DD logo at the top of every Rabbit Hole goes to the home page. Each
+   article format marks the logo differently: .mast .logo (page format),
+   .brand .dd (slide format), p.brand (card format, on the cover). Inside the
+   app it asks index.html to close the reader and go home (dd:go-home);
+   opened on its own, it goes to /. Stops the click reaching the deck, whose
+   tap-to-turn-the-page handlers would otherwise also fire. A new article
+   whose logo uses other markup needs its selector added here. */
+(function(){
+  var logo=document.querySelector('.mast .logo, .brand .dd, p.brand');
+  if(!logo)return;
+  var inFrame=window.parent!==window;
+  function goHome(event){
+    event.preventDefault();event.stopPropagation();
+    if(inFrame){window.parent.postMessage({type:'dd:go-home'},window.location.origin);return;}
+    window.location.href='/';
+  }
+  logo.setAttribute('role','link');
+  logo.setAttribute('tabindex','0');
+  logo.setAttribute('aria-label','Daily Dividend home');
+  logo.title='Daily Dividend home';
+  logo.style.cursor='pointer';
+  /* The slide format's top bar (.chrome) has pointer-events:none so taps fall
+     through to the deck; the logo itself has to take them. */
+  logo.style.pointerEvents='auto';
+  logo.addEventListener('click',goHome);
+  logo.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' ')goHome(event);});
+})();
+
 (function(){
   var deck=document.getElementById('deck');
   if(!deck)return;

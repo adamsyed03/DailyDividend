@@ -49,11 +49,11 @@
       "currency": "USD",
       "exchange": "NASDAQ",
       "yearStartPrice": 90.99,
-      "price": 63.11,
-      "change": -30.64,
+      "price": 63.22,
+      "change": -30.52,
       "changeDirection": "down",
-      "date": "2026-12-21",
-      "lastUpdated": "2026-12-21T20:55:10.417Z"
+      "date": "2026-12-22",
+      "lastUpdated": "2026-12-22T22:00:00.586Z"
     },
     "NVDA": {
       "ticker": "NVDA",
@@ -61,11 +61,11 @@
       "currency": "USD",
       "exchange": "NASDAQ",
       "yearStartPrice": 135,
-      "price": 140.55,
-      "change": 4.11,
-      "changeDirection": "up",
-      "date": "2026-12-21",
-      "lastUpdated": "2026-12-21T20:55:10.756Z"
+      "price": 134.91,
+      "change": -0.07,
+      "changeDirection": "down",
+      "date": "2026-12-22",
+      "lastUpdated": "2026-12-22T22:00:00.869Z"
     },
     "DIS": {
       "ticker": "DIS",
@@ -73,11 +73,11 @@
       "currency": "USD",
       "exchange": "NYSE",
       "yearStartPrice": 111.85,
-      "price": 131.09,
-      "change": 17.2,
+      "price": 132.16,
+      "change": 18.16,
       "changeDirection": "up",
-      "date": "2026-12-21",
-      "lastUpdated": "2026-12-21T20:55:11.055Z"
+      "date": "2026-12-22",
+      "lastUpdated": "2026-12-22T22:00:01.159Z"
     },
     "META": {
       "ticker": "META",
@@ -85,11 +85,11 @@
       "currency": "USD",
       "exchange": "NASDAQ",
       "yearStartPrice": 585.27,
-      "price": 723.895,
-      "change": 23.69,
+      "price": 732.19,
+      "change": 25.1,
       "changeDirection": "up",
-      "date": "2026-12-21",
-      "lastUpdated": "2026-12-21T20:55:11.386Z"
+      "date": "2026-12-22",
+      "lastUpdated": "2026-12-22T22:00:01.569Z"
     },
     "SPOT": {
       "ticker": "SPOT",
@@ -97,11 +97,11 @@
       "currency": "USD",
       "exchange": "NYSE",
       "yearStartPrice": null,
-      "price": 611.55,
+      "price": 619.039978,
       "change": null,
       "changeDirection": null,
-      "date": "2026-12-21",
-      "lastUpdated": "2026-12-21T20:55:11.727Z"
+      "date": "2026-12-22",
+      "lastUpdated": "2026-12-22T22:00:01.930Z"
     },
     "KO": {
       "ticker": "KO",
@@ -109,11 +109,11 @@
       "currency": "USD",
       "exchange": "NYSE",
       "yearStartPrice": 61.5,
-      "price": 92.95,
-      "change": 51.14,
+      "price": 92.78,
+      "change": 50.86,
       "changeDirection": "up",
       "date": "2026-12-21",
-      "lastUpdated": "2026-12-21T20:55:12.053Z"
+      "lastUpdated": "2026-12-22T02:15:54.834Z"
     }
   },
   "nudges": {}

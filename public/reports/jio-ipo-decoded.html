@@ -832,15 +832,29 @@ h1 em,h2 em{font-style:italic;color:var(--gold);font-weight:400}
   document.querySelectorAll('.sheet').forEach(s=>{let y0=null;s.addEventListener('touchstart',e=>{if(s.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});s.addEventListener('touchmove',e=>{if(y0!==null&&e.touches[0].clientY-y0>70){closeAll();y0=null}},{passive:true});s.addEventListener('touchend',()=>y0=null)});
 
   // fit every slide to any screen: shrink the visual until nothing overflows
-  function fit(){slides.forEach(s=>{const inn=s.querySelector('.inner'),v=s.querySelector('.v'),h=s.querySelector('h1,h2');if(!v)return;
-    v.style.zoom='';if(h)h.style.fontSize='';const base=parseFloat(getComputedStyle(v).zoom)||1;let z=base,n=0;
-    while(inn.scrollHeight>inn.clientHeight+1&&n<14){z-=.04*base;v.style.zoom=z;n++}
-    if(inn.scrollHeight>inn.clientHeight+1&&h){h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*.88)+'px'}})}
+  function fit(){
+    /* Shrinks each slide's visual (.v) just enough for the slide to fit. The zoom is
+       worked out from how far the slide overflows (usually one try), all slides are
+       measured together, and nothing is redone while the screen size and fonts stay
+       the same. The old loop stepped the zoom down 4% at a time, laying the page out
+       up to 16 times per slide, which froze phones for seconds on load. */
+    const key=()=>innerWidth+'x'+innerHeight+(document.fonts?document.fonts.status:'');if(fit.k===key())return;
+    const it=[],over=o=>o.inn.scrollHeight-o.inn.clientHeight;
+    slides.forEach(s=>{const inn=s.querySelector('.inner'),v=s.querySelector('.v'),h=s.querySelector('h1,h2');if(!v)return;
+      v.style.zoom='';if(h)h.style.fontSize='';it.push({inn,v,h})});
+    it.forEach(o=>{o.z=parseFloat(getComputedStyle(o.v).zoom)||1;o.min=o.z*0.44});
+    let todo=it.filter(o=>over(o)>1);const shrunk=todo.slice();
+    for(let k=0;k<4&&todo.length;k++){
+      todo.forEach(o=>{const vh=o.v.getBoundingClientRect().height;o.next=vh>0?o.z*(vh-over(o)-2)/vh:0});
+      todo.forEach(o=>{o.z=Math.max(o.min,Math.min(o.z*.99,o.next));o.v.style.zoom=o.z});
+      todo=todo.filter(o=>o.z>o.min&&over(o)>1)}
+    const left=shrunk.filter(o=>over(o)>1);
+    left.filter(o=>o.h).map(o=>[o.h,parseFloat(getComputedStyle(o.h).fontSize)]).forEach(([h,f])=>{h.style.fontSize=(f*.88)+'px'});fit.k=key()}
   let ft;window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);fit();
   document.getElementById('restart').addEventListener('click',()=>go(0));
 })();
 </script>
-<script src="/reports/dd-rabbit-paywall.js?v=12"></script>
+<script src="/reports/dd-rabbit-paywall.js?v=13"></script>
 </body>
 </html>

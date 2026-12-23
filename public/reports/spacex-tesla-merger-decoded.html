@@ -721,15 +721,29 @@ h1 em,h2 em,.sheet h3 em{font-weight:inherit}
   document.getElementById('tocBtn').onclick=()=>open('toc');
   scrim.onclick=close;sheet.querySelector('.close').onclick=close;
   let y0=null;sheet.addEventListener('touchstart',e=>{if(sheet.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});sheet.addEventListener('touchmove',e=>{if(y0!==null&&e.touches[0].clientY-y0>70){close();y0=null}},{passive:true});
-  function fit(){slides.forEach(s=>{const inn=s.querySelector('.inner'),v=s.querySelector('.v');if(!v)return;
-    v.style.zoom='';inn.classList.remove('scroll');const base=parseFloat(getComputedStyle(v).zoom)||1;let z=base;
-    while(inn.scrollHeight>inn.clientHeight+1&&z>base*.8){z-=.03*base;v.style.zoom=z}
-    if(inn.scrollHeight>inn.clientHeight+1)inn.classList.add('scroll')})}
+  function fit(){
+    /* Shrinks each slide's visual (.v) just enough for the slide to fit. The zoom is
+       worked out from how far the slide overflows (usually one try), all slides are
+       measured together, and nothing is redone while the screen size and fonts stay
+       the same. The old loop stepped the zoom down 4% at a time, laying the page out
+       up to 16 times per slide, which froze phones for seconds on load. */
+    const key=()=>innerWidth+'x'+innerHeight+(document.fonts?document.fonts.status:'');if(fit.k===key())return;
+    const it=[],over=o=>o.inn.scrollHeight-o.inn.clientHeight;
+    slides.forEach(s=>{const inn=s.querySelector('.inner'),v=s.querySelector('.v');if(!v)return;
+      v.style.zoom='';inn.classList.remove('scroll');it.push({inn,v})});
+    it.forEach(o=>{o.z=parseFloat(getComputedStyle(o.v).zoom)||1;o.min=o.z*0.79});
+    let todo=it.filter(o=>over(o)>1);const shrunk=todo.slice();
+    for(let k=0;k<4&&todo.length;k++){
+      todo.forEach(o=>{const vh=o.v.getBoundingClientRect().height;o.next=vh>0?o.z*(vh-over(o)-2)/vh:0});
+      todo.forEach(o=>{o.z=Math.max(o.min,Math.min(o.z*.99,o.next));o.v.style.zoom=o.z});
+      todo=todo.filter(o=>o.z>o.min&&over(o)>1)}
+    const left=shrunk.filter(o=>over(o)>1);
+    left.forEach(o=>o.inn.classList.add('scroll'));fit.k=key()}
   window.__fit=fit;
   let ft;window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);fit();
 })();
 </script>
-<script src="/reports/dd-rabbit-paywall.js?v=12"></script>
+<script src="/reports/dd-rabbit-paywall.js?v=13"></script>
 </body>
 </html>
