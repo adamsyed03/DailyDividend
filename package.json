@@ -2,8 +2,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test": "npm run test:time-machine && npm run test:signup",
+    "test": "npm run test:time-machine && npm run test:signup && npm run test:traffic",
     "test:signup": "node --test tests/signup-takeover.test.js",
+    "test:traffic": "node --test tests/traffic.test.js",
     "stripe:setup": "node scripts/setup-stripe.js",
     "test:legal": "node scripts/test-legal.js",
     "test:time-machine": "node --test tests/time-machine.test.js",

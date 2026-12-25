@@ -3122,6 +3122,12 @@ function localizeAudienceCopy(value,seen=new WeakSet()){
 function syncSavedFromProfile(){saved={};(profileState.savedCompanies||[]).forEach(key=>{const item=parseSaveKey(key);if(!saved[item.co])saved[item.co]=new Set();if(Number.isFinite(item.idx))saved[item.co].add(item.idx);});}
 function syncCallsFromProfile(){const vd=profileState.voteData||{};calls=Object.entries(profileState.previousVotes||{}).map(([co,vote])=>{const a=getAggregate(co);const d=vd[co]||{};const when=d.date?new Date(d.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}):'Saved';return {co,vote,b:a.bull||0,n:a.neutral||0,bb:a.bear||0,when,entryPrice:d.price||null};}).filter(c=>CO[c.co]);}
 function trackPostHogEvent(event,properties={}){try{if(window.DDConsent&&DDConsent.allows('analytics')&&window.posthog&&posthog.capture)posthog.capture(event,properties);}catch(e){}}
+/* View totals for /admin (no ids stored, see traffic.js). An article is counted when its page
+   has loaded, not when it reloads itself, and at most once per 30 minutes per page load. */
+const _viewedAt={};
+let _pendingArticleView=null;
+function countView(kind,slug=''){try{fetch('/api/views',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,slug})}).catch(()=>{});}catch(e){}}
+function countPendingArticleView(){const slug=_pendingArticleView;_pendingArticleView=null;if(!slug||Date.now()-(_viewedAt[slug]||0)<1800000)return;_viewedAt[slug]=Date.now();countView('article',slug);}
 function trackMetaEvent(event,properties={}){try{if(window.fbq&&typeof window.fbq==='function')window.fbq('track',event,properties);}catch(e){}}
 function companyMetaPayload(companyId,extra={}){const c=typeof companyId==='string'?CO[companyId]:companyId;if(!c)return extra;return {content_name:c.n||c.name||companyKey(c),content_category:c.sec||'Company story',content_ids:[companyKey(c)],content_type:'article',currency:c.t==='RELIANCE'?'INR':'USD',...extra};}
 function trackMetaViewContent(companyId,source='story'){const c=CO[companyId]||CO[curCo];if(!c||c.disabled)return;trackMetaEvent('ViewContent',companyMetaPayload(c,{source}));}
@@ -4018,6 +4024,7 @@ function openRabbitHole(k,routeMode='push'){
  currentRabbitHole=k;
  ov.classList.add('rbh-reading');
  document.getElementById('coOvName').textContent=r.title;
+ _pendingArticleView=rhSlug(r);
  // The server cuts locked pages out of the report; it needs the reader's local date to know today's free read.
  document.getElementById('coOvFrame').src=r.url+(r.url.includes('?')?'&':'?')+'d='+encodeURIComponent(localReadDateKey());
  ov.style.display='flex';
@@ -4187,6 +4194,7 @@ async function openRabbitHoleMembership(){
  }
 }
 document.getElementById('coOvFrame').addEventListener('load',syncRabbitHoleMembership);
+document.getElementById('coOvFrame').addEventListener('load',countPendingArticleView);
 window.addEventListener('message',event=>{
  if(event.origin!==location.origin)return;
  const frame=document.getElementById('coOvFrame');
@@ -4638,7 +4646,7 @@ function openCurrentRoute(routeMode='replace'){
  return false;
 }
 function _secondary(){Promise.allSettled([loadDbCompanies(),loadLivePrices(),loadVoteAggregates(),loadNudges()]).then(()=>{syncCallsFromProfile();if(IS_DESKTOP){_refreshDesktopShell();}else if(RABBIT_ONLY||STOCK_SPOTLIGHTS_HIDDEN){renderLib();}else{renderToday();}openCurrentRoute('replace');openPendingRabbitHole();if(!RABBIT_ONLY&&!STOCK_SPOTLIGHTS_HIDDEN&&localStorage.getItem('ddTour')==='1'){localStorage.removeItem('ddTour');setTimeout(startTour,500);}}).catch(()=>{});}
-function _boot(){if(_booted)return;_booted=true;localizeAudienceCopy(CO);identifyPostHog();_releaseGate();trackMetaViewContent(curCo,'home');applyRabbitOnlyShell();if(IS_DESKTOP){_runDesktopInit();}else if(RABBIT_ONLY||STOCK_SPOTLIGHTS_HIDDEN){goTo('library',true);}else{renderToday();}_secondary();}
+function _boot(){if(_booted)return;_booted=true;countView('site');localizeAudienceCopy(CO);identifyPostHog();_releaseGate();trackMetaViewContent(curCo,'home');applyRabbitOnlyShell();if(IS_DESKTOP){_runDesktopInit();}else if(RABBIT_ONLY||STOCK_SPOTLIGHTS_HIDDEN){goTo('library',true);}else{renderToday();}_secondary();}
 function _fullAuth(){ensureSession().then(_boot).catch(error=>{if(/active membership/i.test(error&&error.message||''))return;_releaseGate();_clearStoredSession();IS_GUEST=true;profileState={streak:0,savedCompanies:[],previousVotes:{},readHistory:[]};userId=null;document.documentElement.classList.add('dd-guest');_boot();});}
 window.addEventListener('error',_releaseGate);
 window.addEventListener('unhandledrejection',_releaseGate);

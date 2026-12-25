@@ -7,6 +7,7 @@ const compression = require('compression');
 const { createClient } = require('@supabase/supabase-js');
 const { createInstagramBotController } = require('./instagram-dd-bot/control');
 const { createTimeMachineRouter, istDateKey } = require('./indian-time-machine/router');
+const { createTraffic, isBot } = require('./traffic');
 
 loadEnv();
 
@@ -64,6 +65,7 @@ const supabase = SUPABASE_URL && SUPABASE_KEY
   ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } })
   : null;
 const adminTokens = new Map();
+const traffic = createTraffic({ supabase, today: () => istDateKey() });
 const DB_CACHE_TTL_MS = 5000;
 const PRICE_CACHE_MAX_AGE_MS = 20 * 60 * 60 * 1000;
 let dbCache = null;
@@ -1987,6 +1989,37 @@ app.post('/api/billing/refresh', requireUser, async (req, res, next) => {
   }
 });
 
+/* The app calls this once per page load (kind "site") and once per Rabbit Hole
+   opened (kind "article"). Only daily totals are stored, see traffic.js.
+   Uses the login cookie read-only: it never refreshes or clears a session. */
+const COUNT_LOCAL_VIEWS = process.env.TRAFFIC_COUNT_LOCAL === '1'; // local dev shares the live database
+async function viewAudience(req) {
+  const cookies = parseCookies(req);
+  if (!cookies.dd_access_token) return cookies.dd_refresh_token ? null : 'none';
+  const client = authClient();
+  if (!client) return null;
+  const { data } = await client.auth.getUser(cookies.dd_access_token);
+  if (!data || !data.user) return null; // login could not be checked: don't guess
+  const db = await readDb();
+  const user = db.users[data.user.id];
+  return user && ACTIVE_SUBSCRIPTION_STATUSES.has(user.subscriptionStatus) ? 'paid' : 'free';
+}
+app.post('/api/views', async (req, res) => {
+  res.status(204).end();
+  try {
+    const { kind, slug } = req.body || {};
+    if (!COUNT_LOCAL_VIEWS && /^(localhost|127\.|192\.168\.|10\.|\[?::1)/.test(req.hostname || '')) return;
+    if (isBot(req.get('user-agent'))) return;
+    const site = req.get('sec-fetch-site');
+    if (site && site !== 'same-origin') return;
+    if (kind !== 'site' && !(kind === 'article' && await rabbitHoleExists(String(slug || '')))) return;
+    const audience = await viewAudience(req);
+    if (audience) traffic.record(kind, kind === 'article' ? String(slug) : '', audience);
+  } catch (error) {
+    console.warn('[traffic] view not counted:', error.message);
+  }
+});
+
 app.get('/api/rabbit-holes/access', requireUser, async (req, res, next) => {
   try {
     const db = await readDb();
@@ -2173,6 +2206,45 @@ app.get('/api/admin/summary', requireAdmin, async (req, res, next) => {
       return null;
     });
     res.json(summary);
+  } catch (error) {
+    next(error);
+  }
+});
+
+/* Traffic section of /admin: views by day and by article, split by visitor type.
+   freeReads comes from the members' own records (their last 14 free reads). */
+const articleTitles = new Map();
+async function articleTitle(slug) {
+  if (articleTitles.has(slug)) return articleTitles.get(slug);
+  let title = '';
+  try {
+    const html = await fs.readFile(path.join(__dirname, 'public', 'reports', `${slug}.html`), 'utf8');
+    title = ((/<title>([^<]*)<\/title>/i.exec(html) || [])[1] || '').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s*[·|]\s*(The )?Daily Dividend\s*$/i, '').trim();
+  } catch (error) {}
+  articleTitles.set(slug, title || slug);
+  return articleTitles.get(slug);
+}
+app.get('/api/admin/traffic', requireAdmin, async (req, res, next) => {
+  try {
+    const days = [7, 30, 90].includes(Number(req.query.days)) ? Number(req.query.days) : 30;
+    const [report, db, files] = await Promise.all([
+      traffic.report(days), readDb(), fs.readdir(path.join(__dirname, 'public', 'reports'))
+    ]);
+    const freeReads = {};
+    Object.values(db.users).forEach(user => {
+      Object.values(user.rabbitHoleFreeReads || {}).forEach(slug => { freeReads[slug] = (freeReads[slug] || 0) + 1; });
+    });
+    const slugs = files.filter(name => /\.html$/i.test(name)).map(name => name.replace(/\.html$/i, '').toLowerCase());
+    const counted = report.articles || {};
+    const articles = await Promise.all(slugs.map(async slug => ({
+      slug,
+      title: await articleTitle(slug),
+      ...(counted[slug] || { none: 0, free: 0, paid: 0, total: 0 }),
+      freeReads: freeReads[slug] || 0
+    })));
+    articles.sort((a, b) => b.total - a.total || b.freeReads - a.freeReads);
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ ...report, articles });
   } catch (error) {
     next(error);
   }
@@ -3024,8 +3096,15 @@ app.use((error, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
 
-process.on('SIGTERM', async () => { instagramBot.shutdown(); await analytics.shutdown(); process.exit(0); });
-process.on('SIGINT', async () => { instagramBot.shutdown(); await analytics.shutdown(); process.exit(0); });
+async function shutDown() {
+  instagramBot.shutdown();
+  // Save the last few seconds of view counts, but never hold up a restart.
+  await Promise.race([traffic.flush(), new Promise(resolve => setTimeout(resolve, 4000))]);
+  await analytics.shutdown();
+  process.exit(0);
+}
+process.on('SIGTERM', shutDown);
+process.on('SIGINT', shutDown);
 
 app.listen(PORT, () => {
   console.log(`Daily Dividend running at http://localhost:${PORT}`);
